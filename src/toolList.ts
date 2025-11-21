@@ -1337,5 +1337,143 @@ export const toolList = [
       },
       required: ["guildId"]
     }
+  },
+  // Server Configuration
+  {
+    name: "discord_get_server_preview",
+    description: "Get public preview information about a server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_get_vanity_url",
+    description: "Get server's vanity URL code (requires partnered/verified or boost level 3)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_set_vanity_url",
+    description: "Set server's vanity URL code (requires partnered/verified or boost level 3)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        code: { type: "string", description: "Vanity URL code (2-32 characters, alphanumeric + dashes)" },
+        reason: { type: "string", description: "Reason for change (appears in audit log)" }
+      },
+      required: ["guildId", "code"]
+    }
+  },
+  {
+    name: "discord_get_widget_settings",
+    description: "Get server widget settings",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_set_widget_settings",
+    description: "Configure server widget (embed for websites)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        enabled: { type: "boolean", description: "Enable/disable widget" },
+        channelId: { type: "string", description: "Invite channel ID (optional)" },
+        reason: { type: "string", description: "Reason for change (appears in audit log)" }
+      },
+      required: ["guildId", "enabled"]
+    }
+  },
+  {
+    name: "discord_get_welcome_screen",
+    description: "Get welcome screen configuration",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_set_welcome_screen",
+    description: "Configure welcome screen shown to new members",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        enabled: { type: "boolean", description: "Enable/disable welcome screen" },
+        description: { type: "string", description: "Welcome description (max 140 chars)" },
+        welcomeChannels: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: {
+              channelId: { type: "string" },
+              description: { type: "string" },
+              emojiId: { type: "string" },
+              emojiName: { type: "string" }
+            }
+          },
+          description: "Welcome channels (max 5)"
+        },
+        reason: { type: "string", description: "Reason for change (appears in audit log)" }
+      },
+      required: ["guildId", "enabled"]
+    }
+  },
+  {
+    name: "discord_create_server_template",
+    description: "Create a template from the server for others to use",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        name: { type: "string", description: "Template name (1-100 characters)" },
+        description: { type: "string", description: "Template description (max 120 chars)" }
+      },
+      required: ["guildId", "name"]
+    }
+  },
+  {
+    name: "discord_get_onboarding",
+    description: "Get server onboarding configuration (requires Community)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_set_onboarding",
+    description: "Configure server onboarding (requires Community, limited API support)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        enabled: { type: "boolean", description: "Enable/disable onboarding" },
+        prompts: { type: "array", description: "Onboarding prompts" },
+        defaultChannelIds: { type: "array", items: { type: "string" }, description: "Default channel IDs" },
+        reason: { type: "string", description: "Reason for change (appears in audit log)" }
+      },
+      required: ["guildId", "enabled"]
+    }
   }
 ]; 

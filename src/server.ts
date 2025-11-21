@@ -7,74 +7,50 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 import { toolList } from './toolList.js';
 import {
-  createToolContext,
+  // ==== Auth ====
   loginHandler,
+
+  // ==== Messages ====
   sendMessageHandler,
-  getForumChannelsHandler,
-  createForumPostHandler,
-  getForumPostHandler,
-  replyToForumHandler,
-  deleteForumPostHandler,
-  createTextChannelHandler,
-  deleteChannelHandler,
   readMessagesHandler,
-  getServerInfoHandler,
-  addReactionHandler,
-  addMultipleReactionsHandler,
-  removeReactionHandler,
-  deleteMessageHandler,
-  createWebhookHandler,
-  sendWebhookMessageHandler,
-  editWebhookHandler,
-  deleteWebhookHandler,
-  createCategoryHandler,
-  editCategoryHandler,
-  deleteCategoryHandler,
-  listServersHandler,
   searchMessagesHandler,
-  findChannelHandler,
-  listChannelsHandler,
-  renameChannelHandler,
-  moveChannelToCategoryHandler,
-  findCategoryHandler,
-  listCategoriesHandler,
-  getUserIdByNameHandler,
-  kickUserHandler,
-  banUserHandler,
-  unbanUserHandler,
-  addRoleToUserHandler,
-  removeRoleFromUserHandler,
-  listRolesHandler,
-  createRoleHandler,
-  deleteRoleHandler,
-  editRoleHandler,
-  editServerSettingsHandler,
-  createInviteHandler,
-  listInvitesHandler,
-  deleteInviteHandler,
-  getAuditLogsHandler,
-  setChannelPermissionsHandler,
-  resetPermissionsHandler,
-  editTextChannelHandler,
-  createVoiceChannelHandler,
-  editVoiceChannelHandler,
-  createForumChannelHandler,
-  editForumChannelHandler,
-  createStageChannelHandler,
-  createAnnouncementChannelHandler,
-  getMemberInfoHandler,
-  listMembersHandler,
-  setNicknameHandler,
-  timeoutUserHandler,
-  removeTimeoutHandler,
-  getMemberRolesHandler,
-  moveMemberVoiceHandler,
+  deleteMessageHandler,
+  bulkDeleteMessagesHandler,
   editMessageHandler,
   pinMessageHandler,
   unpinMessageHandler,
   getPinnedMessagesHandler,
-  bulkDeleteMessagesHandler,
   crosspostMessageHandler,
+
+  // ==== Reactions ====
+  addReactionHandler,
+  addMultipleReactionsHandler,
+  removeReactionHandler,
+
+  // ==== Channels: Text ====
+  createTextChannelHandler,
+  editTextChannelHandler,
+  deleteChannelHandler,
+  listChannelsHandler,
+  findChannelHandler,
+  renameChannelHandler,
+  moveChannelToCategoryHandler,
+
+  // ==== Channels: Voice ====
+  createVoiceChannelHandler,
+  editVoiceChannelHandler,
+  getVoiceChannelMembersHandler,
+
+  // ==== Channels: Forum ====
+  getForumChannelsHandler,
+  createForumChannelHandler,
+  editForumChannelHandler,
+  createForumPostHandler,
+  getForumPostHandler,
+  replyToForumHandler,
+  deleteForumPostHandler,
+
+  // ==== Threads ====
   createThreadHandler,
   createThreadInForumHandler,
   archiveThreadHandler,
@@ -82,31 +58,105 @@ import {
   lockThreadHandler,
   unlockThreadHandler,
   pinThreadHandler,
+
+  // ==== Categories ====
+  createCategoryHandler,
+  editCategoryHandler,
+  deleteCategoryHandler,
+  listCategoriesHandler,
+  findCategoryHandler,
+
+  // ==== Server Info & Settings ====
+  getServerInfoHandler,
+  editServerSettingsHandler,
+  listServersHandler,
+  getServerPreviewHandler,
+  getServerIntegrationsHandler,
+  setServerIconHandler,
+  setServerBannerHandler,
+  getWidgetSettingsHandler,
+  setWidgetSettingsHandler,
+  getWelcomeScreenHandler,
+  setWelcomeScreenHandler,
+  getOnboardingHandler,
+  setOnboardingHandler,
+  createServerTemplateHandler,
+
+  // ==== Invites ====
+  createInviteHandler,
+  listInvitesHandler,
+  deleteInviteHandler,
+  getVanityURLHandler,
+  setVanityURLHandler,
+
+  // ==== Webhooks ====
+  createWebhookHandler,
+  sendWebhookMessageHandler,
+  editWebhookHandler,
+  deleteWebhookHandler,
+
+  // ==== Roles ====
+  createRoleHandler,
+  deleteRoleHandler,
+  editRoleHandler,
+  listRolesHandler,
+  addRoleToUserHandler,
+  removeRoleFromUserHandler,
+  setRolePositionHandler,
+  bulkAssignRoleHandler,
+  getRoleMembersHandler,
+
+  // ==== Users & Moderation ====
+  getUserIdByNameHandler,
+  getMemberInfoHandler,
+  listMembersHandler,
+  getMemberRolesHandler,
+  kickUserHandler,
+  banUserHandler,
+  unbanUserHandler,
+  listBansHandler,
+  getBanInfoHandler,
+  timeoutUserHandler,
+  removeTimeoutHandler,
+  listActiveTimeoutsHandler,
+  muteUserHandler,
+  deafenUserHandler,
+  moveMemberVoiceHandler,
+  setNicknameHandler,
+
+  // ==== Permission Management ====
+  setChannelPermissionsHandler,
+  resetPermissionsHandler,
+
+  // ==== Emojis & Stickers ====
   listEmojisHandler,
   createEmojiHandler,
   deleteEmojiHandler,
   listStickersHandler,
+
+  // ==== Events ====
   createEventHandler,
   editEventHandler,
   deleteEventHandler,
   listEventsHandler,
   getEventUsersHandler,
-  listBansHandler,
-  getBanInfoHandler,
-  listActiveTimeoutsHandler,
+
+  // ==== Polls ====
   createPollHandler,
-  setRolePositionHandler,
-  getRoleMembersHandler,
-  bulkAssignRoleHandler,
-  muteUserHandler,
-  deafenUserHandler,
-  getVoiceChannelMembersHandler,
+
+  // ==== Stage Channels ====
+  createStageChannelHandler,
+  createAnnouncementChannelHandler,
   createStageInstanceHandler,
   editStageInstanceHandler,
-  setServerIconHandler,
-  setServerBannerHandler,
-  getServerIntegrationsHandler
+
+  // ==== Audit Logs ====
+  getAuditLogsHandler,
+
+  // ==== Context Creation ====
+  createToolContext
 } from './tools/tools.js';
+
 import { MCPTransport } from './transport.js';
 import { info, error } from './logger.js';
 
@@ -558,6 +608,46 @@ export class DiscordMCPServer {
 
           case "discord_get_server_integrations":
             toolResponse = await getServerIntegrationsHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_get_server_preview":
+            toolResponse = await getServerPreviewHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_get_vanity_url":
+            toolResponse = await getVanityURLHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_set_vanity_url":
+            toolResponse = await setVanityURLHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_get_widget_settings":
+            toolResponse = await getWidgetSettingsHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_set_widget_settings":
+            toolResponse = await setWidgetSettingsHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_get_welcome_screen":
+            toolResponse = await getWelcomeScreenHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_set_welcome_screen":
+            toolResponse = await setWelcomeScreenHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_create_server_template":
+            toolResponse = await createServerTemplateHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_get_onboarding":
+            toolResponse = await getOnboardingHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_set_onboarding":
+            toolResponse = await setOnboardingHandler(args, this.toolContext);
             return toolResponse;
 
           default:

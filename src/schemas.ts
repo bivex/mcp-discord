@@ -652,3 +652,68 @@ export const SetServerBannerSchema = z.object({
 export const GetServerIntegrationsSchema = z.object({
   guildId: z.string()
 });
+
+// Server preview and vanity schemas
+export const GetServerPreviewSchema = z.object({
+  guildId: z.string()
+});
+
+export const GetVanityURLSchema = z.object({
+  guildId: z.string()
+});
+
+export const SetVanityURLSchema = z.object({
+  guildId: z.string(),
+  code: z.string().min(2).max(32),
+  reason: z.string().optional()
+});
+
+// Widget schemas
+export const GetWidgetSettingsSchema = z.object({
+  guildId: z.string()
+});
+
+export const SetWidgetSettingsSchema = z.object({
+  guildId: z.string(),
+  enabled: z.boolean(),
+  channelId: z.string().optional(),
+  reason: z.string().optional()
+});
+
+// Welcome screen schemas
+export const GetWelcomeScreenSchema = z.object({
+  guildId: z.string()
+});
+
+export const SetWelcomeScreenSchema = z.object({
+  guildId: z.string(),
+  enabled: z.boolean(),
+  description: z.string().max(140).optional(),
+  welcomeChannels: z.array(z.object({
+    channelId: z.string(),
+    description: z.string().max(50),
+    emojiId: z.string().optional(),
+    emojiName: z.string().optional()
+  })).max(5).optional(),
+  reason: z.string().optional()
+});
+
+// Template schema
+export const CreateServerTemplateSchema = z.object({
+  guildId: z.string(),
+  name: z.string().min(1).max(100),
+  description: z.string().max(120).optional()
+});
+
+// Onboarding schemas
+export const GetOnboardingSchema = z.object({
+  guildId: z.string()
+});
+
+export const SetOnboardingSchema = z.object({
+  guildId: z.string(),
+  enabled: z.boolean(),
+  prompts: z.array(z.any()).optional(),
+  defaultChannelIds: z.array(z.string()).optional(),
+  reason: z.string().optional()
+});

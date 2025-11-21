@@ -114,7 +114,17 @@ import {
 import {
   setServerIconHandler,
   setServerBannerHandler,
-  getServerIntegrationsHandler
+  getServerIntegrationsHandler,
+  getServerPreviewHandler,
+  getVanityURLHandler,
+  setVanityURLHandler,
+  getWidgetSettingsHandler,
+  setWidgetSettingsHandler,
+  getWelcomeScreenHandler,
+  setWelcomeScreenHandler,
+  createServerTemplateHandler,
+  getOnboardingHandler,
+  setOnboardingHandler
 } from './server-custom.js';
 import {
   listRolesHandler,
@@ -233,7 +243,17 @@ export {
   editStageInstanceHandler,
   setServerIconHandler,
   setServerBannerHandler,
-  getServerIntegrationsHandler
+  getServerIntegrationsHandler,
+  getServerPreviewHandler,
+  getVanityURLHandler,
+  setVanityURLHandler,
+  getWidgetSettingsHandler,
+  setWidgetSettingsHandler,
+  getWelcomeScreenHandler,
+  setWelcomeScreenHandler,
+  createServerTemplateHandler,
+  getOnboardingHandler,
+  setOnboardingHandler
 };
 
 // Export common types
