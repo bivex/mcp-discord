@@ -54,7 +54,46 @@ import {
   deleteInviteHandler,
   getAuditLogsHandler,
   setChannelPermissionsHandler,
-  resetPermissionsHandler
+  resetPermissionsHandler,
+  editTextChannelHandler,
+  createVoiceChannelHandler,
+  editVoiceChannelHandler,
+  createForumChannelHandler,
+  editForumChannelHandler,
+  createStageChannelHandler,
+  createAnnouncementChannelHandler,
+  getMemberInfoHandler,
+  listMembersHandler,
+  setNicknameHandler,
+  timeoutUserHandler,
+  removeTimeoutHandler,
+  getMemberRolesHandler,
+  moveMemberVoiceHandler,
+  editMessageHandler,
+  pinMessageHandler,
+  unpinMessageHandler,
+  getPinnedMessagesHandler,
+  bulkDeleteMessagesHandler,
+  crosspostMessageHandler,
+  createThreadHandler,
+  createThreadInForumHandler,
+  archiveThreadHandler,
+  unarchiveThreadHandler,
+  lockThreadHandler,
+  unlockThreadHandler,
+  pinThreadHandler,
+  listEmojisHandler,
+  createEmojiHandler,
+  deleteEmojiHandler,
+  listStickersHandler,
+  createEventHandler,
+  editEventHandler,
+  deleteEventHandler,
+  listEventsHandler,
+  getEventUsersHandler,
+  listBansHandler,
+  getBanInfoHandler,
+  listActiveTimeoutsHandler
 } from './tools/tools.js';
 import { MCPTransport } from './transport.js';
 import { info, error } from './logger.js';
@@ -303,6 +342,162 @@ export class DiscordMCPServer {
 
           case "discord_reset_permissions":
             toolResponse = await resetPermissionsHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_edit_text_channel":
+            toolResponse = await editTextChannelHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_create_voice_channel":
+            toolResponse = await createVoiceChannelHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_edit_voice_channel":
+            toolResponse = await editVoiceChannelHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_create_forum_channel":
+            toolResponse = await createForumChannelHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_edit_forum_channel":
+            toolResponse = await editForumChannelHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_create_stage_channel":
+            toolResponse = await createStageChannelHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_create_announcement_channel":
+            toolResponse = await createAnnouncementChannelHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_edit_message":
+            toolResponse = await editMessageHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_pin_message":
+            toolResponse = await pinMessageHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_unpin_message":
+            toolResponse = await unpinMessageHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_get_pinned_messages":
+            toolResponse = await getPinnedMessagesHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_bulk_delete_messages":
+            toolResponse = await bulkDeleteMessagesHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_crosspost_message":
+            toolResponse = await crosspostMessageHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_get_member_info":
+            toolResponse = await getMemberInfoHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_list_members":
+            toolResponse = await listMembersHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_set_nickname":
+            toolResponse = await setNicknameHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_timeout_user":
+            toolResponse = await timeoutUserHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_remove_timeout":
+            toolResponse = await removeTimeoutHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_get_member_roles":
+            toolResponse = await getMemberRolesHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_move_member_voice":
+            toolResponse = await moveMemberVoiceHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_create_thread":
+            toolResponse = await createThreadHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_create_thread_in_forum":
+            toolResponse = await createThreadInForumHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_archive_thread":
+            toolResponse = await archiveThreadHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_unarchive_thread":
+            toolResponse = await unarchiveThreadHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_lock_thread":
+            toolResponse = await lockThreadHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_unlock_thread":
+            toolResponse = await unlockThreadHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_pin_thread":
+            toolResponse = await pinThreadHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_list_emojis":
+            toolResponse = await listEmojisHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_create_emoji":
+            toolResponse = await createEmojiHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_delete_emoji":
+            toolResponse = await deleteEmojiHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_list_stickers":
+            toolResponse = await listStickersHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_create_event":
+            toolResponse = await createEventHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_edit_event":
+            toolResponse = await editEventHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_delete_event":
+            toolResponse = await deleteEventHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_list_events":
+            toolResponse = await listEventsHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_get_event_users":
+            toolResponse = await getEventUsersHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_list_bans":
+            toolResponse = await listBansHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_get_ban_info":
+            toolResponse = await getBanInfoHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_list_active_timeouts":
+            toolResponse = await listActiveTimeoutsHandler(args, this.toolContext);
             return toolResponse;
 
           default:

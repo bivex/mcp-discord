@@ -311,3 +311,262 @@ export const ResetPermissionsSchema = z.object({
   targetId: z.string(),
   reason: z.string().optional()
 });
+
+// Advanced channel schemas
+export const EditTextChannelSchema = z.object({
+  channelId: z.string(),
+  name: z.string().optional(),
+  topic: z.string().optional(),
+  nsfw: z.boolean().optional(),
+  slowmode: z.number().min(0).max(21600).optional(),
+  reason: z.string().optional()
+});
+
+export const CreateVoiceChannelSchema = z.object({
+  guildId: z.string(),
+  name: z.string(),
+  bitrate: z.number().min(8000).max(384000).optional(),
+  userLimit: z.number().min(0).max(99).optional(),
+  parentId: z.string().optional(),
+  reason: z.string().optional()
+});
+
+export const EditVoiceChannelSchema = z.object({
+  channelId: z.string(),
+  name: z.string().optional(),
+  bitrate: z.number().min(8000).max(384000).optional(),
+  userLimit: z.number().min(0).max(99).optional(),
+  reason: z.string().optional()
+});
+
+export const CreateForumChannelSchema = z.object({
+  guildId: z.string(),
+  name: z.string(),
+  topic: z.string().optional(),
+  parentId: z.string().optional(),
+  reason: z.string().optional()
+});
+
+export const EditForumChannelSchema = z.object({
+  channelId: z.string(),
+  name: z.string().optional(),
+  topic: z.string().optional(),
+  reason: z.string().optional()
+});
+
+export const CreateStageChannelSchema = z.object({
+  guildId: z.string(),
+  name: z.string(),
+  topic: z.string().optional(),
+  parentId: z.string().optional(),
+  reason: z.string().optional()
+});
+
+export const CreateAnnouncementChannelSchema = z.object({
+  guildId: z.string(),
+  name: z.string(),
+  topic: z.string().optional(),
+  parentId: z.string().optional(),
+  reason: z.string().optional()
+});
+
+// Message management schemas
+export const EditMessageSchema = z.object({
+  channelId: z.string(),
+  messageId: z.string(),
+  content: z.string()
+});
+
+export const PinMessageSchema = z.object({
+  channelId: z.string(),
+  messageId: z.string(),
+  reason: z.string().optional()
+});
+
+export const UnpinMessageSchema = z.object({
+  channelId: z.string(),
+  messageId: z.string(),
+  reason: z.string().optional()
+});
+
+export const GetPinnedMessagesSchema = z.object({
+  channelId: z.string()
+});
+
+export const BulkDeleteMessagesSchema = z.object({
+  channelId: z.string(),
+  messageIds: z.array(z.string()).optional(),
+  amount: z.number().min(2).max(100).optional(),
+  filterBots: z.boolean().optional(),
+  filterUsers: z.boolean().optional(),
+  reason: z.string().optional()
+});
+
+export const CrosspostMessageSchema = z.object({
+  channelId: z.string(),
+  messageId: z.string()
+});
+
+// Advanced member schemas
+export const GetMemberInfoSchema = z.object({
+  guildId: z.string(),
+  userId: z.string()
+});
+
+export const ListMembersSchema = z.object({
+  guildId: z.string(),
+  limit: z.number().min(1).max(1000).optional().default(100)
+});
+
+export const SetNicknameSchema = z.object({
+  guildId: z.string(),
+  userId: z.string(),
+  nickname: z.string().nullable(),
+  reason: z.string().optional()
+});
+
+export const TimeoutUserSchema = z.object({
+  guildId: z.string(),
+  userId: z.string(),
+  duration: z.number().min(1).max(2419200), // Max 28 days in seconds
+  reason: z.string().optional()
+});
+
+export const RemoveTimeoutSchema = z.object({
+  guildId: z.string(),
+  userId: z.string(),
+  reason: z.string().optional()
+});
+
+export const GetMemberRolesSchema = z.object({
+  guildId: z.string(),
+  userId: z.string()
+});
+
+export const MoveMemberVoiceSchema = z.object({
+  guildId: z.string(),
+  userId: z.string(),
+  channelId: z.string().nullable(),
+  reason: z.string().optional()
+});
+
+// Thread management schemas
+export const CreateThreadSchema = z.object({
+  channelId: z.string(),
+  messageId: z.string(),
+  name: z.string().min(1).max(100),
+  autoArchiveDuration: z.number().optional(),
+  reason: z.string().optional()
+});
+
+export const CreateThreadInForumSchema = z.object({
+  channelId: z.string(),
+  name: z.string().min(1).max(100),
+  message: z.string(),
+  autoArchiveDuration: z.number().optional(),
+  reason: z.string().optional()
+});
+
+export const ArchiveThreadSchema = z.object({
+  threadId: z.string(),
+  locked: z.boolean().optional(),
+  reason: z.string().optional()
+});
+
+export const UnarchiveThreadSchema = z.object({
+  threadId: z.string(),
+  reason: z.string().optional()
+});
+
+export const LockThreadSchema = z.object({
+  threadId: z.string(),
+  reason: z.string().optional()
+});
+
+export const UnlockThreadSchema = z.object({
+  threadId: z.string(),
+  reason: z.string().optional()
+});
+
+export const PinThreadSchema = z.object({
+  threadId: z.string(),
+  pinned: z.boolean(),
+  reason: z.string().optional()
+});
+
+// Emoji and sticker schemas
+export const ListEmojisSchema = z.object({
+  guildId: z.string()
+});
+
+export const CreateEmojiSchema = z.object({
+  guildId: z.string(),
+  name: z.string().min(2).max(32),
+  imageUrl: z.string(),
+  reason: z.string().optional()
+});
+
+export const DeleteEmojiSchema = z.object({
+  guildId: z.string(),
+  emojiId: z.string(),
+  reason: z.string().optional()
+});
+
+export const ListStickersSchema = z.object({
+  guildId: z.string()
+});
+
+// Scheduled event schemas
+export const CreateEventSchema = z.object({
+  guildId: z.string(),
+  name: z.string().min(1).max(100),
+  description: z.string().max(1000).optional(),
+  scheduledStartTime: z.string(),
+  scheduledEndTime: z.string().optional(),
+  channelId: z.string().optional(),
+  location: z.string().max(100).optional(),
+  reason: z.string().optional()
+});
+
+export const EditEventSchema = z.object({
+  guildId: z.string(),
+  eventId: z.string(),
+  name: z.string().min(1).max(100).optional(),
+  description: z.string().max(1000).optional(),
+  scheduledStartTime: z.string().optional(),
+  scheduledEndTime: z.string().optional(),
+  channelId: z.string().optional(),
+  location: z.string().max(100).optional(),
+  reason: z.string().optional()
+});
+
+export const DeleteEventSchema = z.object({
+  guildId: z.string(),
+  eventId: z.string(),
+  reason: z.string().optional()
+});
+
+export const ListEventsSchema = z.object({
+  guildId: z.string()
+});
+
+export const GetEventUsersSchema = z.object({
+  guildId: z.string(),
+  eventId: z.string(),
+  limit: z.number().min(1).max(100).optional()
+});
+
+// Moderation schemas
+export const ListBansSchema = z.object({
+  guildId: z.string(),
+  limit: z.number().min(1).max(1000).optional()
+});
+
+export const GetBanInfoSchema = z.object({
+  guildId: z.string(),
+  userId: z.string()
+});
+
+export const ListActiveTimeoutsSchema = z.object({
+  guildId: z.string()
+});

@@ -642,5 +642,534 @@ export const toolList = [
       },
       required: ["channelId", "targetId"]
     }
+  },
+  {
+    name: "discord_edit_text_channel",
+    description: "Edit text channel settings (topic, slowmode, NSFW status)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the text channel to edit" },
+        name: { type: "string", description: "New channel name" },
+        topic: { type: "string", description: "New channel topic" },
+        nsfw: { type: "boolean", description: "NSFW status" },
+        slowmode: { type: "number", description: "Slowmode in seconds (0-21600, 0 to disable)" },
+        reason: { type: "string", description: "Reason for the change (appears in audit log)" }
+      },
+      required: ["channelId"]
+    }
+  },
+  {
+    name: "discord_create_voice_channel",
+    description: "Create a voice channel with bitrate and user limit settings",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        name: { type: "string", description: "Voice channel name" },
+        bitrate: { type: "number", description: "Audio bitrate in bps (8000-384000)" },
+        userLimit: { type: "number", description: "Maximum users allowed (0-99, 0 for unlimited)" },
+        parentId: { type: "string", description: "Category ID to place the channel in" },
+        reason: { type: "string", description: "Reason for creation (appears in audit log)" }
+      },
+      required: ["guildId", "name"]
+    }
+  },
+  {
+    name: "discord_edit_voice_channel",
+    description: "Edit voice channel settings (bitrate, user limit, name)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the voice channel to edit" },
+        name: { type: "string", description: "New channel name" },
+        bitrate: { type: "number", description: "Audio bitrate in bps (8000-384000)" },
+        userLimit: { type: "number", description: "Maximum users allowed (0-99, 0 for unlimited)" },
+        reason: { type: "string", description: "Reason for the change (appears in audit log)" }
+      },
+      required: ["channelId"]
+    }
+  },
+  {
+    name: "discord_create_forum_channel",
+    description: "Create a forum channel for discussions and threads",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        name: { type: "string", description: "Forum channel name" },
+        topic: { type: "string", description: "Forum description/guidelines" },
+        parentId: { type: "string", description: "Category ID to place the forum in" },
+        reason: { type: "string", description: "Reason for creation (appears in audit log)" }
+      },
+      required: ["guildId", "name"]
+    }
+  },
+  {
+    name: "discord_edit_forum_channel",
+    description: "Edit forum channel settings (name, topic)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the forum channel to edit" },
+        name: { type: "string", description: "New forum name" },
+        topic: { type: "string", description: "New forum description/guidelines" },
+        reason: { type: "string", description: "Reason for the change (appears in audit log)" }
+      },
+      required: ["channelId"]
+    }
+  },
+  {
+    name: "discord_create_stage_channel",
+    description: "Create a stage channel for events and presentations",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        name: { type: "string", description: "Stage channel name" },
+        topic: { type: "string", description: "Stage topic/description" },
+        parentId: { type: "string", description: "Category ID to place the stage in" },
+        reason: { type: "string", description: "Reason for creation (appears in audit log)" }
+      },
+      required: ["guildId", "name"]
+    }
+  },
+  {
+    name: "discord_create_announcement_channel",
+    description: "Create an announcement/news channel that can be followed by other servers",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        name: { type: "string", description: "Announcement channel name" },
+        topic: { type: "string", description: "Channel topic" },
+        parentId: { type: "string", description: "Category ID to place the channel in" },
+        reason: { type: "string", description: "Reason for creation (appears in audit log)" }
+      },
+      required: ["guildId", "name"]
+    }
+  },
+  {
+    name: "discord_edit_message",
+    description: "Edit a message sent by the bot",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the channel containing the message" },
+        messageId: { type: "string", description: "The ID of the message to edit" },
+        content: { type: "string", description: "New message content" }
+      },
+      required: ["channelId", "messageId", "content"]
+    }
+  },
+  {
+    name: "discord_pin_message",
+    description: "Pin an important message to the channel",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the channel" },
+        messageId: { type: "string", description: "The ID of the message to pin" },
+        reason: { type: "string", description: "Reason for pinning (appears in audit log)" }
+      },
+      required: ["channelId", "messageId"]
+    }
+  },
+  {
+    name: "discord_unpin_message",
+    description: "Unpin a message from the channel",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the channel" },
+        messageId: { type: "string", description: "The ID of the message to unpin" },
+        reason: { type: "string", description: "Reason for unpinning (appears in audit log)" }
+      },
+      required: ["channelId", "messageId"]
+    }
+  },
+  {
+    name: "discord_get_pinned_messages",
+    description: "Get all pinned messages in a channel",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the channel" }
+      },
+      required: ["channelId"]
+    }
+  },
+  {
+    name: "discord_bulk_delete_messages",
+    description: "Delete multiple messages at once (2-100 messages, max 14 days old)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the channel" },
+        messageIds: { type: "array", items: { type: "string" }, description: "Array of specific message IDs to delete" },
+        amount: { type: "number", description: "Number of recent messages to delete (2-100)" },
+        filterBots: { type: "boolean", description: "Only delete messages from bots" },
+        filterUsers: { type: "boolean", description: "Only delete messages from users (not bots)" },
+        reason: { type: "string", description: "Reason for bulk delete (appears in audit log)" }
+      },
+      required: ["channelId"]
+    }
+  },
+  {
+    name: "discord_crosspost_message",
+    description: "Crosspost (publish) a message from an announcement channel to following servers",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the announcement channel" },
+        messageId: { type: "string", description: "The ID of the message to crosspost" }
+      },
+      required: ["channelId", "messageId"]
+    }
+  },
+  {
+    name: "discord_get_member_info",
+    description: "Get detailed information about a server member",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        userId: { type: "string", description: "The ID of the user" }
+      },
+      required: ["guildId", "userId"]
+    }
+  },
+  {
+    name: "discord_list_members",
+    description: "List server members with pagination",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        limit: { type: "number", description: "Maximum number of members to return (1-1000, default 100)" }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_set_nickname",
+    description: "Change a user's nickname on the server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        userId: { type: "string", description: "The ID of the user" },
+        nickname: { type: "string", description: "New nickname (null to clear)" },
+        reason: { type: "string", description: "Reason for the change (appears in audit log)" }
+      },
+      required: ["guildId", "userId"]
+    }
+  },
+  {
+    name: "discord_timeout_user",
+    description: "Temporarily mute a user (timeout) - they cannot send messages, react, or join voice",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        userId: { type: "string", description: "The ID of the user to timeout" },
+        duration: { type: "number", description: "Timeout duration in seconds (1-2419200, max 28 days)" },
+        reason: { type: "string", description: "Reason for timeout (appears in audit log)" }
+      },
+      required: ["guildId", "userId", "duration"]
+    }
+  },
+  {
+    name: "discord_remove_timeout",
+    description: "Remove timeout from a user, restoring their permissions",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        userId: { type: "string", description: "The ID of the user" },
+        reason: { type: "string", description: "Reason for removing timeout (appears in audit log)" }
+      },
+      required: ["guildId", "userId"]
+    }
+  },
+  {
+    name: "discord_get_member_roles",
+    description: "Get all roles assigned to a server member with their permissions",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        userId: { type: "string", description: "The ID of the user" }
+      },
+      required: ["guildId", "userId"]
+    }
+  },
+  {
+    name: "discord_move_member_voice",
+    description: "Move a user between voice channels or disconnect them from voice",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        userId: { type: "string", description: "The ID of the user (must be in a voice channel)" },
+        channelId: { type: "string", description: "Target voice channel ID (null to disconnect user)" },
+        reason: { type: "string", description: "Reason for moving (appears in audit log)" }
+      },
+      required: ["guildId", "userId"]
+    }
+  },
+  // Thread Management
+  {
+    name: "discord_create_thread",
+    description: "Create a thread from an existing message",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the text channel" },
+        messageId: { type: "string", description: "The ID of the message to create a thread from" },
+        name: { type: "string", description: "Thread name (1-100 characters)" },
+        autoArchiveDuration: { type: "number", description: "Archive after inactivity (60, 1440, 4320, 10080 minutes)" },
+        reason: { type: "string", description: "Reason for creating thread (appears in audit log)" }
+      },
+      required: ["channelId", "messageId", "name"]
+    }
+  },
+  {
+    name: "discord_create_thread_in_forum",
+    description: "Create a new post/thread in a forum channel",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the forum channel" },
+        name: { type: "string", description: "Post title (1-100 characters)" },
+        message: { type: "string", description: "Initial message content" },
+        autoArchiveDuration: { type: "number", description: "Archive after inactivity (60, 1440, 4320, 10080 minutes)" },
+        reason: { type: "string", description: "Reason for creating post (appears in audit log)" }
+      },
+      required: ["channelId", "name", "message"]
+    }
+  },
+  {
+    name: "discord_archive_thread",
+    description: "Archive a thread (hide from active threads list)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        threadId: { type: "string", description: "The ID of the thread" },
+        locked: { type: "boolean", description: "Also lock the thread (prevent new messages)" },
+        reason: { type: "string", description: "Reason for archiving (appears in audit log)" }
+      },
+      required: ["threadId"]
+    }
+  },
+  {
+    name: "discord_unarchive_thread",
+    description: "Unarchive a thread (make it active again)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        threadId: { type: "string", description: "The ID of the thread" },
+        reason: { type: "string", description: "Reason for unarchiving (appears in audit log)" }
+      },
+      required: ["threadId"]
+    }
+  },
+  {
+    name: "discord_lock_thread",
+    description: "Lock a thread (only moderators can post)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        threadId: { type: "string", description: "The ID of the thread" },
+        reason: { type: "string", description: "Reason for locking (appears in audit log)" }
+      },
+      required: ["threadId"]
+    }
+  },
+  {
+    name: "discord_unlock_thread",
+    description: "Unlock a thread (everyone can post)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        threadId: { type: "string", description: "The ID of the thread" },
+        reason: { type: "string", description: "Reason for unlocking (appears in audit log)" }
+      },
+      required: ["threadId"]
+    }
+  },
+  {
+    name: "discord_pin_thread",
+    description: "Pin or unpin a thread in a forum channel",
+    inputSchema: {
+      type: "object",
+      properties: {
+        threadId: { type: "string", description: "The ID of the thread" },
+        pinned: { type: "boolean", description: "true to pin, false to unpin" },
+        reason: { type: "string", description: "Reason for pinning/unpinning (appears in audit log)" }
+      },
+      required: ["threadId", "pinned"]
+    }
+  },
+  // Emoji & Stickers
+  {
+    name: "discord_list_emojis",
+    description: "List all custom emojis in a server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_create_emoji",
+    description: "Create a custom emoji (requires image URL or file path)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        name: { type: "string", description: "Emoji name (2-32 characters, alphanumeric + underscores)" },
+        imageUrl: { type: "string", description: "URL or file path to emoji image (PNG, JPG, GIF)" },
+        reason: { type: "string", description: "Reason for creating emoji (appears in audit log)" }
+      },
+      required: ["guildId", "name", "imageUrl"]
+    }
+  },
+  {
+    name: "discord_delete_emoji",
+    description: "Delete a custom emoji",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        emojiId: { type: "string", description: "The ID of the emoji to delete" },
+        reason: { type: "string", description: "Reason for deleting emoji (appears in audit log)" }
+      },
+      required: ["guildId", "emojiId"]
+    }
+  },
+  {
+    name: "discord_list_stickers",
+    description: "List all stickers in a server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" }
+      },
+      required: ["guildId"]
+    }
+  },
+  // Scheduled Events
+  {
+    name: "discord_create_event",
+    description: "Create a scheduled event (for community activities)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        name: { type: "string", description: "Event name (1-100 characters)" },
+        description: { type: "string", description: "Event description (max 1000 characters)" },
+        scheduledStartTime: { type: "string", description: "Start time (ISO 8601 format)" },
+        scheduledEndTime: { type: "string", description: "End time (ISO 8601 format, required for external events)" },
+        channelId: { type: "string", description: "Voice/Stage channel ID (for voice events)" },
+        location: { type: "string", description: "External location (for external events, max 100 chars)" },
+        reason: { type: "string", description: "Reason for creating event (appears in audit log)" }
+      },
+      required: ["guildId", "name", "scheduledStartTime"]
+    }
+  },
+  {
+    name: "discord_edit_event",
+    description: "Edit a scheduled event",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        eventId: { type: "string", description: "The ID of the event to edit" },
+        name: { type: "string", description: "New event name (1-100 characters)" },
+        description: { type: "string", description: "New event description (max 1000 characters)" },
+        scheduledStartTime: { type: "string", description: "New start time (ISO 8601 format)" },
+        scheduledEndTime: { type: "string", description: "New end time (ISO 8601 format)" },
+        channelId: { type: "string", description: "New voice/stage channel ID" },
+        location: { type: "string", description: "New external location (max 100 chars)" },
+        reason: { type: "string", description: "Reason for editing (appears in audit log)" }
+      },
+      required: ["guildId", "eventId"]
+    }
+  },
+  {
+    name: "discord_delete_event",
+    description: "Delete a scheduled event",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        eventId: { type: "string", description: "The ID of the event to delete" },
+        reason: { type: "string", description: "Reason for deleting (appears in audit log)" }
+      },
+      required: ["guildId", "eventId"]
+    }
+  },
+  {
+    name: "discord_list_events",
+    description: "List all scheduled events in a server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_get_event_users",
+    description: "Get list of users interested in an event (RSVPs)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        eventId: { type: "string", description: "The ID of the event" },
+        limit: { type: "number", description: "Maximum number of users to fetch (1-100, default 100)" }
+      },
+      required: ["guildId", "eventId"]
+    }
+  },
+  // Advanced Moderation
+  {
+    name: "discord_list_bans",
+    description: "List all banned users in a server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        limit: { type: "number", description: "Maximum number of bans to fetch (1-1000)" }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_get_ban_info",
+    description: "Get detailed information about a specific ban",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        userId: { type: "string", description: "The ID of the banned user" }
+      },
+      required: ["guildId", "userId"]
+    }
+  },
+  {
+    name: "discord_list_active_timeouts",
+    description: "List all members currently timed out (muted)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" }
+      },
+      required: ["guildId"]
+    }
   }
 ]; 

@@ -13,7 +13,14 @@ import {
   RenameChannelSchema,
   MoveChannelToCategorySchema,
   FindCategorySchema,
-  ListCategoriesSchema
+  ListCategoriesSchema,
+  EditTextChannelSchema,
+  CreateVoiceChannelSchema,
+  EditVoiceChannelSchema,
+  CreateForumChannelSchema,
+  EditForumChannelSchema,
+  CreateStageChannelSchema,
+  CreateAnnouncementChannelSchema
 } from "../schemas.js";
 import { handleDiscordError } from "../errorHandler.js";
 
@@ -593,6 +600,299 @@ export async function listCategoriesHandler(
           total: categoryInfo.length,
           categories: categoryInfo
         }, null, 2)
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Edit text channel handler
+export async function editTextChannelHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { channelId, name, topic, nsfw, slowmode, reason } = EditTextChannelSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const channel = await context.client.channels.fetch(channelId);
+    if (!channel || channel.type !== ChannelType.GuildText) {
+      return {
+        content: [{ type: "text", text: `Cannot find text channel with ID: ${channelId}` }],
+        isError: true
+      };
+    }
+
+    const updates: any = { reason };
+    if (name !== undefined) updates.name = name;
+    if (topic !== undefined) updates.topic = topic;
+    if (nsfw !== undefined) updates.nsfw = nsfw;
+    if (slowmode !== undefined) updates.rateLimitPerUser = slowmode;
+
+    await channel.edit(updates);
+
+    return {
+      content: [{
+        type: "text",
+        text: `Successfully edited text channel ${channelId}`
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Create voice channel handler
+export async function createVoiceChannelHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { guildId, name, bitrate, userLimit, parentId, reason } = CreateVoiceChannelSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const guild = await context.client.guilds.fetch(guildId);
+    if (!guild) {
+      return {
+        content: [{ type: "text", text: `Cannot find guild with ID: ${guildId}` }],
+        isError: true
+      };
+    }
+
+    const channelOptions: any = {
+      name,
+      type: ChannelType.GuildVoice,
+      reason
+    };
+    if (bitrate !== undefined) channelOptions.bitrate = bitrate;
+    if (userLimit !== undefined) channelOptions.userLimit = userLimit;
+    if (parentId) channelOptions.parent = parentId;
+
+    const channel = await guild.channels.create(channelOptions);
+
+    return {
+      content: [{
+        type: "text",
+        text: `Successfully created voice channel "${name}" with ID: ${channel.id}`
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Edit voice channel handler
+export async function editVoiceChannelHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { channelId, name, bitrate, userLimit, reason } = EditVoiceChannelSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const channel = await context.client.channels.fetch(channelId);
+    if (!channel || channel.type !== ChannelType.GuildVoice) {
+      return {
+        content: [{ type: "text", text: `Cannot find voice channel with ID: ${channelId}` }],
+        isError: true
+      };
+    }
+
+    const updates: any = { reason };
+    if (name !== undefined) updates.name = name;
+    if (bitrate !== undefined) updates.bitrate = bitrate;
+    if (userLimit !== undefined) updates.userLimit = userLimit;
+
+    await channel.edit(updates);
+
+    return {
+      content: [{
+        type: "text",
+        text: `Successfully edited voice channel ${channelId}`
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Create forum channel handler
+export async function createForumChannelHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { guildId, name, topic, parentId, reason } = CreateForumChannelSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const guild = await context.client.guilds.fetch(guildId);
+    if (!guild) {
+      return {
+        content: [{ type: "text", text: `Cannot find guild with ID: ${guildId}` }],
+        isError: true
+      };
+    }
+
+    const channelOptions: any = {
+      name,
+      type: ChannelType.GuildForum,
+      reason
+    };
+    if (topic) channelOptions.topic = topic;
+    if (parentId) channelOptions.parent = parentId;
+
+    const channel = await guild.channels.create(channelOptions);
+
+    return {
+      content: [{
+        type: "text",
+        text: `Successfully created forum channel "${name}" with ID: ${channel.id}`
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Edit forum channel handler
+export async function editForumChannelHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { channelId, name, topic, reason } = EditForumChannelSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const channel = await context.client.channels.fetch(channelId);
+    if (!channel || channel.type !== ChannelType.GuildForum) {
+      return {
+        content: [{ type: "text", text: `Cannot find forum channel with ID: ${channelId}` }],
+        isError: true
+      };
+    }
+
+    const updates: any = { reason };
+    if (name !== undefined) updates.name = name;
+    if (topic !== undefined) updates.topic = topic;
+
+    await channel.edit(updates);
+
+    return {
+      content: [{
+        type: "text",
+        text: `Successfully edited forum channel ${channelId}`
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Create stage channel handler
+export async function createStageChannelHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { guildId, name, topic, parentId, reason } = CreateStageChannelSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const guild = await context.client.guilds.fetch(guildId);
+    if (!guild) {
+      return {
+        content: [{ type: "text", text: `Cannot find guild with ID: ${guildId}` }],
+        isError: true
+      };
+    }
+
+    const channelOptions: any = {
+      name,
+      type: ChannelType.GuildStageVoice,
+      reason
+    };
+    if (topic) channelOptions.topic = topic;
+    if (parentId) channelOptions.parent = parentId;
+
+    const channel = await guild.channels.create(channelOptions);
+
+    return {
+      content: [{
+        type: "text",
+        text: `Successfully created stage channel "${name}" with ID: ${channel.id}`
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Create announcement channel handler
+export async function createAnnouncementChannelHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { guildId, name, topic, parentId, reason } = CreateAnnouncementChannelSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const guild = await context.client.guilds.fetch(guildId);
+    if (!guild) {
+      return {
+        content: [{ type: "text", text: `Cannot find guild with ID: ${guildId}` }],
+        isError: true
+      };
+    }
+
+    const channelOptions: any = {
+      name,
+      type: ChannelType.GuildAnnouncement,
+      reason
+    };
+    if (topic) channelOptions.topic = topic;
+    if (parentId) channelOptions.parent = parentId;
+
+    const channel = await guild.channels.create(channelOptions);
+
+    return {
+      content: [{
+        type: "text",
+        text: `Successfully created announcement channel "${name}" with ID: ${channel.id}`
       }]
     };
   } catch (error) {

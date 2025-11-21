@@ -22,7 +22,14 @@ import {
   renameChannelHandler,
   moveChannelToCategoryHandler,
   findCategoryHandler,
-  listCategoriesHandler
+  listCategoriesHandler,
+  editTextChannelHandler,
+  createVoiceChannelHandler,
+  editVoiceChannelHandler,
+  createForumChannelHandler,
+  editForumChannelHandler,
+  createStageChannelHandler,
+  createAnnouncementChannelHandler
 } from './channel.js';
 import { 
   getServerInfoHandler, 
@@ -47,8 +54,50 @@ import {
   banUserHandler,
   unbanUserHandler,
   addRoleToUserHandler,
-  removeRoleFromUserHandler
+  removeRoleFromUserHandler,
+  getMemberInfoHandler,
+  listMembersHandler,
+  setNicknameHandler,
+  timeoutUserHandler,
+  removeTimeoutHandler,
+  getMemberRolesHandler,
+  moveMemberVoiceHandler
 } from './members.js';
+import {
+  editMessageHandler,
+  pinMessageHandler,
+  unpinMessageHandler,
+  getPinnedMessagesHandler,
+  bulkDeleteMessagesHandler,
+  crosspostMessageHandler
+} from './messages.js';
+import {
+  createThreadHandler,
+  createThreadInForumHandler,
+  archiveThreadHandler,
+  unarchiveThreadHandler,
+  lockThreadHandler,
+  unlockThreadHandler,
+  pinThreadHandler
+} from './threads.js';
+import {
+  listEmojisHandler,
+  createEmojiHandler,
+  deleteEmojiHandler,
+  listStickersHandler
+} from './emojis.js';
+import {
+  createEventHandler,
+  editEventHandler,
+  deleteEventHandler,
+  listEventsHandler,
+  getEventUsersHandler
+} from './events.js';
+import {
+  listBansHandler,
+  getBanInfoHandler,
+  listActiveTimeoutsHandler
+} from './moderation.js';
 import {
   listRolesHandler,
   createRoleHandler,
@@ -115,7 +164,46 @@ export {
   deleteInviteHandler,
   getAuditLogsHandler,
   setChannelPermissionsHandler,
-  resetPermissionsHandler
+  resetPermissionsHandler,
+  editTextChannelHandler,
+  createVoiceChannelHandler,
+  editVoiceChannelHandler,
+  createForumChannelHandler,
+  editForumChannelHandler,
+  createStageChannelHandler,
+  createAnnouncementChannelHandler,
+  getMemberInfoHandler,
+  listMembersHandler,
+  setNicknameHandler,
+  timeoutUserHandler,
+  removeTimeoutHandler,
+  getMemberRolesHandler,
+  moveMemberVoiceHandler,
+  editMessageHandler,
+  pinMessageHandler,
+  unpinMessageHandler,
+  getPinnedMessagesHandler,
+  bulkDeleteMessagesHandler,
+  crosspostMessageHandler,
+  createThreadHandler,
+  createThreadInForumHandler,
+  archiveThreadHandler,
+  unarchiveThreadHandler,
+  lockThreadHandler,
+  unlockThreadHandler,
+  pinThreadHandler,
+  listEmojisHandler,
+  createEmojiHandler,
+  deleteEmojiHandler,
+  listStickersHandler,
+  createEventHandler,
+  editEventHandler,
+  deleteEventHandler,
+  listEventsHandler,
+  getEventUsersHandler,
+  listBansHandler,
+  getBanInfoHandler,
+  listActiveTimeoutsHandler
 };
 
 // Export common types

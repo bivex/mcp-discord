@@ -5,7 +5,14 @@ import {
   BanUserSchema,
   UnbanUserSchema,
   AddRoleToUserSchema,
-  RemoveRoleFromUserSchema
+  RemoveRoleFromUserSchema,
+  GetMemberInfoSchema,
+  ListMembersSchema,
+  SetNicknameSchema,
+  TimeoutUserSchema,
+  RemoveTimeoutSchema,
+  GetMemberRolesSchema,
+  MoveMemberVoiceSchema
 } from "../schemas.js";
 import { handleDiscordError } from "../errorHandler.js";
 
@@ -284,6 +291,374 @@ export async function removeRoleFromUserHandler(
       content: [{
         type: "text",
         text: `Successfully removed role "${role.name}" from ${member.user.username}`
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Get member info handler
+export async function getMemberInfoHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { guildId, userId } = GetMemberInfoSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const guild = await context.client.guilds.fetch(guildId);
+    if (!guild) {
+      return {
+        content: [{ type: "text", text: `Cannot find guild with ID: ${guildId}` }],
+        isError: true
+      };
+    }
+
+    const member = await guild.members.fetch(userId);
+    if (!member) {
+      return {
+        content: [{ type: "text", text: `Cannot find member with ID: ${userId}` }],
+        isError: true
+      };
+    }
+
+    const memberInfo = {
+      id: member.id,
+      username: member.user.username,
+      discriminator: member.user.discriminator,
+      displayName: member.displayName,
+      nickname: member.nickname,
+      bot: member.user.bot,
+      joinedAt: member.joinedAt,
+      premiumSince: member.premiumSince,
+      roles: member.roles.cache.map(role => ({
+        id: role.id,
+        name: role.name,
+        color: role.hexColor,
+        position: role.position
+      })),
+      avatar: member.user.displayAvatarURL(),
+      communicationDisabledUntil: member.communicationDisabledUntil,
+      pending: member.pending
+    };
+
+    return {
+      content: [{
+        type: "text",
+        text: JSON.stringify(memberInfo, null, 2)
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// List members handler
+export async function listMembersHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { guildId, limit } = ListMembersSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const guild = await context.client.guilds.fetch(guildId);
+    if (!guild) {
+      return {
+        content: [{ type: "text", text: `Cannot find guild with ID: ${guildId}` }],
+        isError: true
+      };
+    }
+
+    const members = await guild.members.fetch({ limit });
+
+    const memberList = members.map(member => ({
+      id: member.id,
+      username: member.user.username,
+      displayName: member.displayName,
+      nickname: member.nickname,
+      bot: member.user.bot,
+      joinedAt: member.joinedAt,
+      roles: member.roles.cache.size - 1 // Exclude @everyone
+    }));
+
+    return {
+      content: [{
+        type: "text",
+        text: JSON.stringify({
+          guildId,
+          total: memberList.length,
+          members: memberList
+        }, null, 2)
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Set nickname handler
+export async function setNicknameHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { guildId, userId, nickname, reason } = SetNicknameSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const guild = await context.client.guilds.fetch(guildId);
+    if (!guild) {
+      return {
+        content: [{ type: "text", text: `Cannot find guild with ID: ${guildId}` }],
+        isError: true
+      };
+    }
+
+    const member = await guild.members.fetch(userId);
+    if (!member) {
+      return {
+        content: [{ type: "text", text: `Cannot find member with ID: ${userId}` }],
+        isError: true
+      };
+    }
+
+    await member.setNickname(nickname, reason);
+
+    return {
+      content: [{
+        type: "text",
+        text: nickname
+          ? `Successfully set nickname to "${nickname}" for ${member.user.username}`
+          : `Successfully cleared nickname for ${member.user.username}`
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Timeout user handler
+export async function timeoutUserHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { guildId, userId, duration, reason } = TimeoutUserSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const guild = await context.client.guilds.fetch(guildId);
+    if (!guild) {
+      return {
+        content: [{ type: "text", text: `Cannot find guild with ID: ${guildId}` }],
+        isError: true
+      };
+    }
+
+    const member = await guild.members.fetch(userId);
+    if (!member) {
+      return {
+        content: [{ type: "text", text: `Cannot find member with ID: ${userId}` }],
+        isError: true
+      };
+    }
+
+    const timeoutUntil = new Date(Date.now() + duration * 1000);
+    await member.timeout(duration * 1000, reason);
+
+    return {
+      content: [{
+        type: "text",
+        text: `Successfully timed out ${member.user.username} for ${duration} seconds (until ${timeoutUntil.toISOString()})`
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Remove timeout handler
+export async function removeTimeoutHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { guildId, userId, reason } = RemoveTimeoutSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const guild = await context.client.guilds.fetch(guildId);
+    if (!guild) {
+      return {
+        content: [{ type: "text", text: `Cannot find guild with ID: ${guildId}` }],
+        isError: true
+      };
+    }
+
+    const member = await guild.members.fetch(userId);
+    if (!member) {
+      return {
+        content: [{ type: "text", text: `Cannot find member with ID: ${userId}` }],
+        isError: true
+      };
+    }
+
+    await member.timeout(null, reason);
+
+    return {
+      content: [{
+        type: "text",
+        text: `Successfully removed timeout from ${member.user.username}`
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Get member roles handler
+export async function getMemberRolesHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { guildId, userId } = GetMemberRolesSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const guild = await context.client.guilds.fetch(guildId);
+    if (!guild) {
+      return {
+        content: [{ type: "text", text: `Cannot find guild with ID: ${guildId}` }],
+        isError: true
+      };
+    }
+
+    const member = await guild.members.fetch(userId);
+    if (!member) {
+      return {
+        content: [{ type: "text", text: `Cannot find member with ID: ${userId}` }],
+        isError: true
+      };
+    }
+
+    const roles = member.roles.cache
+      .filter(role => role.id !== guild.id) // Exclude @everyone
+      .map(role => ({
+        id: role.id,
+        name: role.name,
+        color: role.hexColor,
+        position: role.position,
+        permissions: role.permissions.toArray()
+      }));
+
+    return {
+      content: [{
+        type: "text",
+        text: JSON.stringify({
+          userId,
+          username: member.user.username,
+          roleCount: roles.length,
+          roles
+        }, null, 2)
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Move member voice channel handler
+export async function moveMemberVoiceHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { guildId, userId, channelId, reason } = MoveMemberVoiceSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const guild = await context.client.guilds.fetch(guildId);
+    if (!guild) {
+      return {
+        content: [{ type: "text", text: `Cannot find guild with ID: ${guildId}` }],
+        isError: true
+      };
+    }
+
+    const member = await guild.members.fetch(userId);
+    if (!member) {
+      return {
+        content: [{ type: "text", text: `Cannot find member with ID: ${userId}` }],
+        isError: true
+      };
+    }
+
+    if (!member.voice.channel) {
+      return {
+        content: [{ type: "text", text: `Member ${member.user.username} is not in a voice channel` }],
+        isError: true
+      };
+    }
+
+    // If channelId is null, disconnect the user
+    if (channelId === null) {
+      await member.voice.disconnect(reason);
+      return {
+        content: [{
+          type: "text",
+          text: `Successfully disconnected ${member.user.username} from voice`
+        }]
+      };
+    }
+
+    // Otherwise move to the specified channel
+    const targetChannel = await guild.channels.fetch(channelId);
+    if (!targetChannel || !targetChannel.isVoiceBased()) {
+      return {
+        content: [{ type: "text", text: `Cannot find voice channel with ID: ${channelId}` }],
+        isError: true
+      };
+    }
+
+    await member.voice.setChannel(channelId, reason);
+
+    return {
+      content: [{
+        type: "text",
+        text: `Successfully moved ${member.user.username} to ${targetChannel.name}`
       }]
     };
   } catch (error) {
