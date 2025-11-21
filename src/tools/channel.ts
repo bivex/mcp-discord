@@ -1,13 +1,19 @@
 import { z } from "zod";
 import { ChannelType } from "discord.js";
 import { ToolContext, ToolResponse } from "./types.js";
-import { 
-  CreateTextChannelSchema, 
-  DeleteChannelSchema, 
+import {
+  CreateTextChannelSchema,
+  DeleteChannelSchema,
   ReadMessagesSchema,
   CreateCategorySchema,
   EditCategorySchema,
-  DeleteCategorySchema
+  DeleteCategorySchema,
+  FindChannelSchema,
+  ListChannelsSchema,
+  RenameChannelSchema,
+  MoveChannelToCategorySchema,
+  FindCategorySchema,
+  ListCategoriesSchema
 } from "../schemas.js";
 import { handleDiscordError } from "../errorHandler.js";
 
@@ -193,7 +199,7 @@ export async function deleteChannelHandler(
 
 // Message reading handler
 export async function readMessagesHandler(
-  args: unknown, 
+  args: unknown,
   context: ToolContext
 ): Promise<ToolResponse> {
   const { channelId, limit } = ReadMessagesSchema.parse(args);
@@ -223,14 +229,14 @@ export async function readMessagesHandler(
 
     // Fetch messages
     const messages = await channel.messages.fetch({ limit });
-    
+
     if (messages.size === 0) {
       return {
         content: [{ type: "text", text: `No messages found in channel` }]
       };
     }
 
-    // Format messages 
+    // Format messages
     const formattedMessages = messages.map(msg => ({
       id: msg.id,
       content: msg.content,
@@ -246,13 +252,347 @@ export async function readMessagesHandler(
     })).sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime());
 
     return {
-      content: [{ 
-        type: "text", 
+      content: [{
+        type: "text",
         text: JSON.stringify({
           channelId,
           messageCount: formattedMessages.length,
           messages: formattedMessages
-        }, null, 2) 
+        }, null, 2)
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Find channel handler
+export async function findChannelHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { guildId, name, type } = FindChannelSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const guild = await context.client.guilds.fetch(guildId);
+    if (!guild) {
+      return {
+        content: [{ type: "text", text: `Cannot find guild with ID: ${guildId}` }],
+        isError: true
+      };
+    }
+
+    const channels = await guild.channels.fetch();
+    let filteredChannels = Array.from(channels.values()).filter(c => c !== null);
+
+    // Filter by name (case-insensitive partial match)
+    if (name) {
+      const searchName = name.toLowerCase();
+      filteredChannels = filteredChannels.filter(c =>
+        c!.name.toLowerCase().includes(searchName)
+      );
+    }
+
+    // Filter by type
+    if (type) {
+      const channelType = ChannelType[type as keyof typeof ChannelType];
+      filteredChannels = filteredChannels.filter(c => c!.type === channelType);
+    }
+
+    const channelInfo = filteredChannels.map(channel => ({
+      id: channel!.id,
+      name: channel!.name,
+      type: ChannelType[channel!.type],
+      categoryId: channel!.parentId,
+      position: channel!.position
+    }));
+
+    return {
+      content: [{
+        type: "text",
+        text: JSON.stringify({
+          guildId,
+          found: channelInfo.length,
+          channels: channelInfo
+        }, null, 2)
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// List channels handler
+export async function listChannelsHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { guildId, type } = ListChannelsSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const guild = await context.client.guilds.fetch(guildId);
+    if (!guild) {
+      return {
+        content: [{ type: "text", text: `Cannot find guild with ID: ${guildId}` }],
+        isError: true
+      };
+    }
+
+    const channels = await guild.channels.fetch();
+    let filteredChannels = Array.from(channels.values()).filter(c => c !== null);
+
+    // Filter by type if specified
+    if (type) {
+      const channelType = ChannelType[type as keyof typeof ChannelType];
+      filteredChannels = filteredChannels.filter(c => c!.type === channelType);
+    }
+
+    const channelInfo = filteredChannels.map(channel => ({
+      id: channel!.id,
+      name: channel!.name,
+      type: ChannelType[channel!.type],
+      categoryId: channel!.parentId,
+      position: channel!.position,
+      topic: 'topic' in channel! ? channel!.topic : null
+    }));
+
+    return {
+      content: [{
+        type: "text",
+        text: JSON.stringify({
+          guildId,
+          total: channelInfo.length,
+          channels: channelInfo
+        }, null, 2)
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Rename channel handler
+export async function renameChannelHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { channelId, newName, reason } = RenameChannelSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const channel = await context.client.channels.fetch(channelId);
+    if (!channel) {
+      return {
+        content: [{ type: "text", text: `Cannot find channel with ID: ${channelId}` }],
+        isError: true
+      };
+    }
+
+    if (!('setName' in channel)) {
+      return {
+        content: [{ type: "text", text: `This channel type does not support renaming` }],
+        isError: true
+      };
+    }
+
+    await channel.setName(newName, reason);
+
+    return {
+      content: [{
+        type: "text",
+        text: `Successfully renamed channel to "${newName}"`
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Move channel to category handler
+export async function moveChannelToCategoryHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { channelId, categoryId, reason } = MoveChannelToCategorySchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const channel = await context.client.channels.fetch(channelId);
+    if (!channel) {
+      return {
+        content: [{ type: "text", text: `Cannot find channel with ID: ${channelId}` }],
+        isError: true
+      };
+    }
+
+    // Verify category exists if not null
+    if (categoryId) {
+      const category = await context.client.channels.fetch(categoryId);
+      if (!category || category.type !== ChannelType.GuildCategory) {
+        return {
+          content: [{ type: "text", text: `Cannot find category with ID: ${categoryId}` }],
+          isError: true
+        };
+      }
+    }
+
+    if (!('setParent' in channel)) {
+      return {
+        content: [{ type: "text", text: `This channel type does not support moving to categories` }],
+        isError: true
+      };
+    }
+
+    await channel.setParent(categoryId, { reason });
+
+    return {
+      content: [{
+        type: "text",
+        text: categoryId
+          ? `Successfully moved channel to category ${categoryId}`
+          : `Successfully removed channel from category`
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Find category handler
+export async function findCategoryHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { guildId, name } = FindCategorySchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const guild = await context.client.guilds.fetch(guildId);
+    if (!guild) {
+      return {
+        content: [{ type: "text", text: `Cannot find guild with ID: ${guildId}` }],
+        isError: true
+      };
+    }
+
+    const channels = await guild.channels.fetch();
+    let categories = Array.from(channels.values()).filter(c =>
+      c !== null && c.type === ChannelType.GuildCategory
+    );
+
+    // Filter by name (case-insensitive partial match)
+    if (name) {
+      const searchName = name.toLowerCase();
+      categories = categories.filter(c =>
+        c!.name.toLowerCase().includes(searchName)
+      );
+    }
+
+    const categoryInfo = categories.map(category => ({
+      id: category!.id,
+      name: category!.name,
+      position: category!.position
+    }));
+
+    return {
+      content: [{
+        type: "text",
+        text: JSON.stringify({
+          guildId,
+          found: categoryInfo.length,
+          categories: categoryInfo
+        }, null, 2)
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// List categories handler
+export async function listCategoriesHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { guildId, includeChannels } = ListCategoriesSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const guild = await context.client.guilds.fetch(guildId);
+    if (!guild) {
+      return {
+        content: [{ type: "text", text: `Cannot find guild with ID: ${guildId}` }],
+        isError: true
+      };
+    }
+
+    const channels = await guild.channels.fetch();
+    const categories = Array.from(channels.values()).filter(c =>
+      c !== null && c.type === ChannelType.GuildCategory
+    );
+
+    const categoryInfo = categories.map(category => {
+      const info: any = {
+        id: category!.id,
+        name: category!.name,
+        position: category!.position
+      };
+
+      if (includeChannels) {
+        const childChannels = Array.from(channels.values()).filter(c =>
+          c !== null && c.parentId === category!.id
+        );
+        info.channels = childChannels.map(ch => ({
+          id: ch!.id,
+          name: ch!.name,
+          type: ChannelType[ch!.type],
+          position: ch!.position
+        }));
+      }
+
+      return info;
+    });
+
+    return {
+      content: [{
+        type: "text",
+        text: JSON.stringify({
+          guildId,
+          total: categoryInfo.length,
+          categories: categoryInfo
+        }, null, 2)
       }]
     };
   } catch (error) {

@@ -31,7 +31,30 @@ import {
   editCategoryHandler,
   deleteCategoryHandler,
   listServersHandler,
-  searchMessagesHandler
+  searchMessagesHandler,
+  findChannelHandler,
+  listChannelsHandler,
+  renameChannelHandler,
+  moveChannelToCategoryHandler,
+  findCategoryHandler,
+  listCategoriesHandler,
+  getUserIdByNameHandler,
+  kickUserHandler,
+  banUserHandler,
+  unbanUserHandler,
+  addRoleToUserHandler,
+  removeRoleFromUserHandler,
+  listRolesHandler,
+  createRoleHandler,
+  deleteRoleHandler,
+  editRoleHandler,
+  editServerSettingsHandler,
+  createInviteHandler,
+  listInvitesHandler,
+  deleteInviteHandler,
+  getAuditLogsHandler,
+  setChannelPermissionsHandler,
+  resetPermissionsHandler
 } from './tools/tools.js';
 import { MCPTransport } from './transport.js';
 import { info, error } from './logger.js';
@@ -188,6 +211,98 @@ export class DiscordMCPServer {
           case "discord_search_messages":
             this.logClientState("before discord_search_messages handler");
             toolResponse = await searchMessagesHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_find_channel":
+            toolResponse = await findChannelHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_list_channels":
+            toolResponse = await listChannelsHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_rename_channel":
+            toolResponse = await renameChannelHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_move_channel_to_category":
+            toolResponse = await moveChannelToCategoryHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_find_category":
+            toolResponse = await findCategoryHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_list_categories":
+            toolResponse = await listCategoriesHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_get_user_id_by_name":
+            toolResponse = await getUserIdByNameHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_kick_user":
+            toolResponse = await kickUserHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_ban_user":
+            toolResponse = await banUserHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_unban_user":
+            toolResponse = await unbanUserHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_add_role_to_user":
+            toolResponse = await addRoleToUserHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_remove_role_from_user":
+            toolResponse = await removeRoleFromUserHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_list_roles":
+            toolResponse = await listRolesHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_create_role":
+            toolResponse = await createRoleHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_edit_role":
+            toolResponse = await editRoleHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_delete_role":
+            toolResponse = await deleteRoleHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_edit_server_settings":
+            toolResponse = await editServerSettingsHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_create_invite":
+            toolResponse = await createInviteHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_list_invites":
+            toolResponse = await listInvitesHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_delete_invite":
+            toolResponse = await deleteInviteHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_get_audit_logs":
+            toolResponse = await getAuditLogsHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_set_channel_permissions":
+            toolResponse = await setChannelPermissionsHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_reset_permissions":
+            toolResponse = await resetPermissionsHandler(args, this.toolContext);
             return toolResponse;
 
           default:

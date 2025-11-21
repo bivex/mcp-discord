@@ -16,7 +16,13 @@ import {
   readMessagesHandler,
   createCategoryHandler,
   editCategoryHandler,
-  deleteCategoryHandler
+  deleteCategoryHandler,
+  findChannelHandler,
+  listChannelsHandler,
+  renameChannelHandler,
+  moveChannelToCategoryHandler,
+  findCategoryHandler,
+  listCategoriesHandler
 } from './channel.js';
 import { 
   getServerInfoHandler, 
@@ -35,6 +41,31 @@ import {
   editWebhookHandler,
   deleteWebhookHandler
 } from './webhooks.js';
+import {
+  getUserIdByNameHandler,
+  kickUserHandler,
+  banUserHandler,
+  unbanUserHandler,
+  addRoleToUserHandler,
+  removeRoleFromUserHandler
+} from './members.js';
+import {
+  listRolesHandler,
+  createRoleHandler,
+  deleteRoleHandler,
+  editRoleHandler
+} from './roles.js';
+import {
+  editServerSettingsHandler,
+  createInviteHandler,
+  listInvitesHandler,
+  deleteInviteHandler,
+  getAuditLogsHandler
+} from './guild.js';
+import {
+  setChannelPermissionsHandler,
+  resetPermissionsHandler
+} from './permissions.js';
 
 // Export tool handlers
 export {
@@ -61,7 +92,30 @@ export {
   editCategoryHandler,
   deleteCategoryHandler,
   listServersHandler,
-  searchMessagesHandler
+  searchMessagesHandler,
+  findChannelHandler,
+  listChannelsHandler,
+  renameChannelHandler,
+  moveChannelToCategoryHandler,
+  findCategoryHandler,
+  listCategoriesHandler,
+  getUserIdByNameHandler,
+  kickUserHandler,
+  banUserHandler,
+  unbanUserHandler,
+  addRoleToUserHandler,
+  removeRoleFromUserHandler,
+  listRolesHandler,
+  createRoleHandler,
+  deleteRoleHandler,
+  editRoleHandler,
+  editServerSettingsHandler,
+  createInviteHandler,
+  listInvitesHandler,
+  deleteInviteHandler,
+  getAuditLogsHandler,
+  setChannelPermissionsHandler,
+  resetPermissionsHandler
 };
 
 // Export common types

@@ -9,18 +9,52 @@ A Discord MCP (Model Context Protocol) server that enables AI assistants to inte
 
 ## Overview
 
-MCP-Discord provides the following Discord-related functionalities:
+MCP-Discord provides comprehensive Discord bot management functionalities:
 
+**Basic Operations:**
 - Login to Discord bot
 - List servers the bot is a member of
-- Get server information
+- Get detailed server information
 - Search messages in a server
+
+**Channel Management:**
+- Find/list channels by name or type
+- Create/delete/rename channels
+- Move channels to categories
 - Read/delete channel messages
 - Send messages to specified channels (using either channel IDs or channel names)
+
+**Category Management:**
+- Create/edit/delete categories
+- Find/list categories
+- List channels within categories
+
+**Forum Functions:**
 - Retrieve forum channel lists
 - Create/delete/reply to forum posts
-- Create/delete text channels
+
+**User & Member Management:**
+- Find user ID by username
+- Kick/ban/unban users
+- Add/remove roles from users
+
+**Role Management:**
+- List all roles
+- Create/edit/delete roles
+- Manage role permissions and properties
+
+**Server Administration:**
+- Edit server settings (name, icon, verification level, etc.)
+- Create/list/delete invites
+- Get audit logs
+- Set channel permissions for roles and users
+- Reset permission overwrites
+
+**Message Reactions:**
 - Add/remove message reactions
+- Add multiple reactions at once
+
+**Webhook Management:**
 - Create/edit/delete/use webhooks
 
 ## Table of Contents
@@ -31,7 +65,12 @@ MCP-Discord provides the following Discord-related functionalities:
 - [Tools Documentation](#tools-documentation)
   - [Basic Functions](#basic-functions)
   - [Channel Management](#channel-management)
+  - [Category Management](#category-management)
   - [Forum Functions](#forum-functions)
+  - [User & Member Management](#user--member-management)
+  - [Role Management](#role-management)
+  - [Server Administration](#server-administration)
+  - [Permission Management](#permission-management)
   - [Messages and Reactions](#messages-and-reactions)
   - [Webhook Management](#webhook-management)
 - [Development](#development)
@@ -46,12 +85,14 @@ MCP-Discord provides the following Discord-related functionalities:
   - Message Content Intent enabled
   - Server Members Intent enabled
   - Presence Intent enabled
+  - **Need help getting a token?** See [EXTRACT_TOKEN_FROM_CONSOLE.md](./EXTRACT_TOKEN_FROM_CONSOLE.md) for detailed instructions
 - Permissions required in your Discord server:
 
   #### Easiest Setup
   - Administrator (Recommended for quick setup and full functionality)
 
   #### Or, select only the required permissions:
+  - View Channels
   - Send Messages
   - Create Public Threads
   - Send Messages in Threads
@@ -60,14 +101,19 @@ MCP-Discord provides the following Discord-related functionalities:
   - Manage Channels
   - Manage Webhooks
   - Add Reactions
-  - View Channel
+  - Kick Members (for user moderation)
+  - Ban Members (for user moderation)
+  - Manage Roles (for role management)
+  - Manage Server (for server settings)
+  - Create Invite
+  - View Audit Log
 
 - Add your Discord bot to your server
   - To add your Discord bot to your server, use one of the following invite links (replace `INSERT_CLIENT_ID_HERE` with your bot's client ID):
     - **Administrator (full access):**
         https://discord.com/oauth2/authorize?client_id=INSERT_CLIENT_ID_HERE&scope=bot&permissions=8
-    - **Custom permissions (minimum required):**
-        https://discord.com/oauth2/authorize?client_id=INSERT_CLIENT_ID_HERE&scope=bot&permissions=52076489808
+    - **Recommended permissions (includes all features):**
+        https://discord.com/oauth2/authorize?client_id=INSERT_CLIENT_ID_HERE&scope=bot&permissions=1099780063286
 
 > **Note:**  
 > According to Discord's security model, a bot can only access information from servers it has been explicitly added to.  
@@ -287,25 +333,66 @@ You can use Docker containers with both Claude and Cursor:
 - `discord_login`: Login to Discord using the configured token
 - `discord_list_servers`: List all Discord servers the bot is a member of
 - `discord_send`: Send a message to a specified channel (supports both channel ID and channel name)
-- `discord_get_server_info`: Get Discord server information
+- `discord_get_server_info`: Get detailed Discord server information including channels, roles, and statistics
+- `discord_search_messages`: Search messages in a server with advanced filters
 
 ### Channel Management
 
-- `discord_create_text_channel`: Create a text channel
+- `discord_find_channel`: Find channels by name or type (partial match, case-insensitive)
+- `discord_list_channels`: List all channels in a server, optionally filtered by type
+- `discord_create_text_channel`: Create a text channel with optional topic
+- `discord_rename_channel`: Rename an existing channel
+- `discord_move_channel_to_category`: Move a channel to a category or remove it from a category
 - `discord_delete_channel`: Delete a channel
+- `discord_read_messages`: Read messages from a channel
+
+### Category Management
+
+- `discord_create_category`: Create a new category
+- `discord_edit_category`: Edit category properties (name, position)
+- `discord_delete_category`: Delete a category
+- `discord_find_category`: Find categories by name (partial match, case-insensitive)
+- `discord_list_categories`: List all categories, optionally with their child channels
 
 ### Forum Functions
 
 - `discord_get_forum_channels`: Get a list of forum channels
-- `discord_create_forum_post`: Create a forum post
-- `discord_get_forum_post`: Get a forum post
+- `discord_create_forum_post`: Create a forum post with optional tags
+- `discord_get_forum_post`: Get details about a forum post
 - `discord_reply_to_forum`: Reply to a forum post
 - `discord_delete_forum_post`: Delete a forum post
 
+### User & Member Management
+
+- `discord_get_user_id_by_name`: Find user ID by username or display name
+- `discord_kick_user`: Kick a user from the server
+- `discord_ban_user`: Ban a user from the server (with optional message deletion)
+- `discord_unban_user`: Unban a user from the server
+- `discord_add_role_to_user`: Add a role to a user
+- `discord_remove_role_from_user`: Remove a role from a user
+
+### Role Management
+
+- `discord_list_roles`: List all roles in a server with permissions and properties
+- `discord_create_role`: Create a new role with customizable properties (color, permissions, etc.)
+- `discord_edit_role`: Edit an existing role's properties
+- `discord_delete_role`: Delete a role
+
+### Server Administration
+
+- `discord_edit_server_settings`: Edit server settings (name, description, icon, banner, verification level, etc.)
+- `discord_create_invite`: Create an invite link for a channel
+- `discord_list_invites`: List all active invites for a server
+- `discord_delete_invite`: Delete an invite link
+- `discord_get_audit_logs`: Get audit logs with optional filters (user, action type, limit)
+
+### Permission Management
+
+- `discord_set_channel_permissions`: Set permission overwrites for a role or user in a channel
+- `discord_reset_permissions`: Reset/remove all permission overwrites for a role or user in a channel
+
 ### Messages and Reactions
 
-- `discord_search_messages`: Search messages in a server
-- `discord_read_messages`: Read channel messages
 - `discord_add_reaction`: Add a reaction to a message
 - `discord_add_multiple_reactions`: Add multiple reactions to a message
 - `discord_remove_reaction`: Remove a reaction from a message
@@ -313,10 +400,10 @@ You can use Docker containers with both Claude and Cursor:
 
 ### Webhook Management
 
-- `discord_create_webhook`: Creates a new webhook for a Discord channel
-- `discord_send_webhook_message`: Sends a message to a Discord channel using a webhook
-- `discord_edit_webhook`: Edits an existing webhook for a Discord channel
-- `discord_delete_webhook`: Deletes an existing webhook for a Discord channel
+- `discord_create_webhook`: Create a new webhook for a Discord channel
+- `discord_send_webhook_message`: Send a message to a Discord channel using a webhook
+- `discord_edit_webhook`: Edit an existing webhook for a Discord channel
+- `discord_delete_webhook`: Delete an existing webhook for a Discord channel
 
 ## Development
 

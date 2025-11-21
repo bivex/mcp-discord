@@ -326,5 +326,321 @@ export const toolList = [
       },
       required: ["guildId"]
     }
+  },
+  {
+    name: "discord_find_channel",
+    description: "Find channels in a Discord server by name or type",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        name: { type: "string", description: "Channel name to search for (partial match, case-insensitive)" },
+        type: { type: "string", description: "Channel type filter", enum: ["GuildText", "GuildVoice", "GuildCategory", "GuildAnnouncement", "GuildForum", "GuildStageVoice"] }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_list_channels",
+    description: "List all channels in a Discord server, optionally filtered by type",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        type: { type: "string", description: "Filter channels by type", enum: ["GuildText", "GuildVoice", "GuildCategory", "GuildAnnouncement", "GuildForum", "GuildStageVoice"] }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_rename_channel",
+    description: "Rename a Discord channel",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the channel to rename" },
+        newName: { type: "string", description: "The new name for the channel" },
+        reason: { type: "string", description: "Reason for the rename (appears in audit log)" }
+      },
+      required: ["channelId", "newName"]
+    }
+  },
+  {
+    name: "discord_move_channel_to_category",
+    description: "Move a channel to a category or remove it from a category",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the channel to move" },
+        categoryId: { type: "string", description: "The ID of the target category (null to remove from category)" },
+        reason: { type: "string", description: "Reason for the move (appears in audit log)" }
+      },
+      required: ["channelId"]
+    }
+  },
+  {
+    name: "discord_find_category",
+    description: "Find categories in a Discord server by name",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        name: { type: "string", description: "Category name to search for (partial match, case-insensitive)" }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_list_categories",
+    description: "List all categories in a Discord server, optionally with their channels",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        includeChannels: { type: "boolean", description: "Include channels within each category" }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_get_user_id_by_name",
+    description: "Find user ID by username in a Discord server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        username: { type: "string", description: "Username or display name to search for" },
+        discriminator: { type: "string", description: "Optional discriminator (#1234) to filter results" }
+      },
+      required: ["guildId", "username"]
+    }
+  },
+  {
+    name: "discord_kick_user",
+    description: "Kick a user from a Discord server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        userId: { type: "string", description: "The ID of the user to kick" },
+        reason: { type: "string", description: "Reason for the kick (appears in audit log)" }
+      },
+      required: ["guildId", "userId"]
+    }
+  },
+  {
+    name: "discord_ban_user",
+    description: "Ban a user from a Discord server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        userId: { type: "string", description: "The ID of the user to ban" },
+        reason: { type: "string", description: "Reason for the ban (appears in audit log)" },
+        deleteMessageSeconds: { type: "number", description: "Number of seconds of messages to delete (0-604800)" }
+      },
+      required: ["guildId", "userId"]
+    }
+  },
+  {
+    name: "discord_unban_user",
+    description: "Unban a user from a Discord server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        userId: { type: "string", description: "The ID of the user to unban" },
+        reason: { type: "string", description: "Reason for the unban (appears in audit log)" }
+      },
+      required: ["guildId", "userId"]
+    }
+  },
+  {
+    name: "discord_add_role_to_user",
+    description: "Add a role to a user in a Discord server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        userId: { type: "string", description: "The ID of the user" },
+        roleId: { type: "string", description: "The ID of the role to add" },
+        reason: { type: "string", description: "Reason for adding the role (appears in audit log)" }
+      },
+      required: ["guildId", "userId", "roleId"]
+    }
+  },
+  {
+    name: "discord_remove_role_from_user",
+    description: "Remove a role from a user in a Discord server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        userId: { type: "string", description: "The ID of the user" },
+        roleId: { type: "string", description: "The ID of the role to remove" },
+        reason: { type: "string", description: "Reason for removing the role (appears in audit log)" }
+      },
+      required: ["guildId", "userId", "roleId"]
+    }
+  },
+  {
+    name: "discord_list_roles",
+    description: "List all roles in a Discord server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_create_role",
+    description: "Create a new role in a Discord server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        name: { type: "string", description: "The name of the role" },
+        color: { type: "number", description: "The color of the role as a decimal number" },
+        hoist: { type: "boolean", description: "Whether to display the role separately in the member list" },
+        mentionable: { type: "boolean", description: "Whether the role can be mentioned" },
+        permissions: { type: "array", items: { type: "string" }, description: "Array of permission strings" },
+        reason: { type: "string", description: "Reason for creating the role (appears in audit log)" }
+      },
+      required: ["guildId", "name"]
+    }
+  },
+  {
+    name: "discord_edit_role",
+    description: "Edit an existing role in a Discord server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        roleId: { type: "string", description: "The ID of the role to edit" },
+        name: { type: "string", description: "The new name of the role" },
+        color: { type: "number", description: "The new color of the role as a decimal number" },
+        hoist: { type: "boolean", description: "Whether to display the role separately in the member list" },
+        mentionable: { type: "boolean", description: "Whether the role can be mentioned" },
+        permissions: { type: "array", items: { type: "string" }, description: "Array of permission strings" },
+        reason: { type: "string", description: "Reason for editing the role (appears in audit log)" }
+      },
+      required: ["guildId", "roleId"]
+    }
+  },
+  {
+    name: "discord_delete_role",
+    description: "Delete a role from a Discord server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        roleId: { type: "string", description: "The ID of the role to delete" },
+        reason: { type: "string", description: "Reason for deleting the role (appears in audit log)" }
+      },
+      required: ["guildId", "roleId"]
+    }
+  },
+  {
+    name: "discord_edit_server_settings",
+    description: "Edit Discord server settings (name, icon, verification level, etc.)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        name: { type: "string", description: "The new server name" },
+        description: { type: "string", description: "The new server description" },
+        icon: { type: "string", description: "The new server icon (base64 or URL)" },
+        banner: { type: "string", description: "The new server banner (base64 or URL)" },
+        verificationLevel: { type: "number", description: "Verification level (0=None, 1=Low, 2=Medium, 3=High, 4=Highest)" },
+        defaultMessageNotifications: { type: "number", description: "Default notification level (0=All messages, 1=Only mentions)" },
+        explicitContentFilter: { type: "number", description: "Explicit content filter (0=Disabled, 1=Members without roles, 2=All members)" },
+        reason: { type: "string", description: "Reason for the changes (appears in audit log)" }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_create_invite",
+    description: "Create an invite link for a Discord channel",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the channel to create an invite for" },
+        maxAge: { type: "number", description: "Time until the invite expires in seconds (0 for never, default 86400)" },
+        maxUses: { type: "number", description: "Maximum number of uses (0 for unlimited, default 0)" },
+        temporary: { type: "boolean", description: "Whether the invite grants temporary membership" },
+        unique: { type: "boolean", description: "Whether to create a unique invite (don't reuse similar invites)" },
+        reason: { type: "string", description: "Reason for creating the invite (appears in audit log)" }
+      },
+      required: ["channelId"]
+    }
+  },
+  {
+    name: "discord_list_invites",
+    description: "List all active invites for a Discord server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_delete_invite",
+    description: "Delete an invite link",
+    inputSchema: {
+      type: "object",
+      properties: {
+        inviteCode: { type: "string", description: "The invite code to delete (e.g., 'abc123')" },
+        reason: { type: "string", description: "Reason for deleting the invite (appears in audit log)" }
+      },
+      required: ["inviteCode"]
+    }
+  },
+  {
+    name: "discord_get_audit_logs",
+    description: "Get audit logs for a Discord server",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        limit: { type: "number", description: "Maximum number of entries to return (1-100, default 50)" },
+        userId: { type: "string", description: "Filter logs by the user who performed the action" },
+        actionType: { type: "number", description: "Filter logs by action type (see Discord audit log events)" }
+      },
+      required: ["guildId"]
+    }
+  },
+  {
+    name: "discord_set_channel_permissions",
+    description: "Set permission overwrites for a role or user in a channel",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the channel" },
+        targetId: { type: "string", description: "The ID of the role or user" },
+        targetType: { type: "string", description: "Whether the target is a 'role' or 'member'", enum: ["role", "member"] },
+        allow: { type: "array", items: { type: "string" }, description: "Array of permission strings to allow (e.g., ['SendMessages', 'ViewChannel'])" },
+        deny: { type: "array", items: { type: "string" }, description: "Array of permission strings to deny" },
+        reason: { type: "string", description: "Reason for the permission change (appears in audit log)" }
+      },
+      required: ["channelId", "targetId", "targetType"]
+    }
+  },
+  {
+    name: "discord_reset_permissions",
+    description: "Reset/remove all permission overwrites for a role or user in a channel",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the channel" },
+        targetId: { type: "string", description: "The ID of the role or user" },
+        reason: { type: "string", description: "Reason for resetting permissions (appears in audit log)" }
+      },
+      required: ["channelId", "targetId"]
+    }
   }
 ]; 
