@@ -1171,5 +1171,171 @@ export const toolList = [
       },
       required: ["guildId"]
     }
+  },
+  // Poll Creation
+  {
+    name: "discord_create_poll",
+    description: "Create a poll/survey in a channel with multiple answer choices",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channelId: { type: "string", description: "The ID of the channel" },
+        question: { type: "string", description: "Poll question (1-300 characters)" },
+        answers: { type: "array", items: { type: "string" }, description: "Answer options (2-10 answers, 1-55 chars each)" },
+        duration: { type: "number", description: "Poll duration in hours (1-168, default 24)" },
+        allowMultiselect: { type: "boolean", description: "Allow multiple answer selection (default false)" }
+      },
+      required: ["channelId", "question", "answers"]
+    }
+  },
+  // Role Extensions
+  {
+    name: "discord_set_role_position",
+    description: "Change role position in the role hierarchy",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        roleId: { type: "string", description: "The ID of the role" },
+        position: { type: "number", description: "New position (0 = bottom)" },
+        reason: { type: "string", description: "Reason for change (appears in audit log)" }
+      },
+      required: ["guildId", "roleId", "position"]
+    }
+  },
+  {
+    name: "discord_get_role_members",
+    description: "Get all members who have a specific role",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        roleId: { type: "string", description: "The ID of the role" },
+        limit: { type: "number", description: "Maximum members to return (1-1000)" }
+      },
+      required: ["guildId", "roleId"]
+    }
+  },
+  {
+    name: "discord_bulk_assign_role",
+    description: "Assign a role to multiple users at once",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        roleId: { type: "string", description: "The ID of the role to assign" },
+        userIds: { type: "array", items: { type: "string" }, description: "Array of user IDs (1-100)" },
+        reason: { type: "string", description: "Reason for assignment (appears in audit log)" }
+      },
+      required: ["guildId", "roleId", "userIds"]
+    }
+  },
+  // Voice Moderation
+  {
+    name: "discord_mute_user",
+    description: "Server mute/unmute a user in voice channel",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        userId: { type: "string", description: "The ID of the user (must be in voice)" },
+        muted: { type: "boolean", description: "true to mute, false to unmute" },
+        reason: { type: "string", description: "Reason for muting (appears in audit log)" }
+      },
+      required: ["guildId", "userId", "muted"]
+    }
+  },
+  {
+    name: "discord_deafen_user",
+    description: "Server deafen/undeafen a user in voice channel",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        userId: { type: "string", description: "The ID of the user (must be in voice)" },
+        deafened: { type: "boolean", description: "true to deafen, false to undeafen" },
+        reason: { type: "string", description: "Reason for deafening (appears in audit log)" }
+      },
+      required: ["guildId", "userId", "deafened"]
+    }
+  },
+  {
+    name: "discord_get_voice_channel_members",
+    description: "Get list of all members currently in a voice channel with their voice states",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        channelId: { type: "string", description: "The ID of the voice channel" }
+      },
+      required: ["guildId", "channelId"]
+    }
+  },
+  {
+    name: "discord_create_stage_instance",
+    description: "Start a stage instance (live event) in a stage channel",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        channelId: { type: "string", description: "The ID of the stage channel" },
+        topic: { type: "string", description: "Stage topic (1-120 characters)" },
+        sendStartNotification: { type: "boolean", description: "Send notification to server (default false)" },
+        reason: { type: "string", description: "Reason for starting (appears in audit log)" }
+      },
+      required: ["guildId", "channelId", "topic"]
+    }
+  },
+  {
+    name: "discord_edit_stage_instance",
+    description: "Edit an active stage instance topic",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        channelId: { type: "string", description: "The ID of the stage channel" },
+        topic: { type: "string", description: "New stage topic (1-120 characters)" },
+        reason: { type: "string", description: "Reason for editing (appears in audit log)" }
+      },
+      required: ["guildId", "channelId", "topic"]
+    }
+  },
+  // Server Customization
+  {
+    name: "discord_set_server_icon",
+    description: "Change server icon",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        iconUrl: { type: "string", description: "URL or file path to new icon image" },
+        reason: { type: "string", description: "Reason for change (appears in audit log)" }
+      },
+      required: ["guildId", "iconUrl"]
+    }
+  },
+  {
+    name: "discord_set_server_banner",
+    description: "Change server banner (requires boost level 2+)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" },
+        bannerUrl: { type: "string", description: "URL or file path to new banner image" },
+        reason: { type: "string", description: "Reason for change (appears in audit log)" }
+      },
+      required: ["guildId", "bannerUrl"]
+    }
+  },
+  {
+    name: "discord_get_server_integrations",
+    description: "List all integrations connected to the server (bots, webhooks, etc.)",
+    inputSchema: {
+      type: "object",
+      properties: {
+        guildId: { type: "string", description: "The ID of the Discord server (guild)" }
+      },
+      required: ["guildId"]
+    }
   }
 ]; 

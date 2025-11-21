@@ -5,7 +5,8 @@ import {
   UnpinMessageSchema,
   GetPinnedMessagesSchema,
   BulkDeleteMessagesSchema,
-  CrosspostMessageSchema
+  CrosspostMessageSchema,
+  CreatePollSchema
 } from "../schemas.js";
 import { handleDiscordError } from "../errorHandler.js";
 
@@ -327,6 +328,60 @@ export async function crosspostMessageHandler(
       content: [{
         type: "text",
         text: `Successfully crossposted message ${messageId}`
+      }]
+    };
+  } catch (error) {
+    return handleDiscordError(error);
+  }
+}
+
+// Create poll handler
+export async function createPollHandler(
+  args: unknown,
+  context: ToolContext
+): Promise<ToolResponse> {
+  const { channelId, question, answers, duration, allowMultiselect } = CreatePollSchema.parse(args);
+  try {
+    if (!context.client.isReady()) {
+      return {
+        content: [{ type: "text", text: "Discord client not logged in." }],
+        isError: true
+      };
+    }
+
+    const channel = await context.client.channels.fetch(channelId);
+    if (!channel || !channel.isTextBased()) {
+      return {
+        content: [{ type: "text", text: `Cannot find text channel with ID: ${channelId}` }],
+        isError: true
+      };
+    }
+
+    if (!('send' in channel)) {
+      return {
+        content: [{ type: "text", text: "Cannot send messages to this channel type" }],
+        isError: true
+      };
+    }
+
+    // Create poll using Discord's poll system
+    const pollAnswers = answers.map((answer) => ({
+      text: answer
+    }));
+
+    const message = await channel.send({
+      poll: {
+        question: { text: question },
+        answers: pollAnswers,
+        duration: duration || 24, // Default 24 hours
+        allowMultiselect: allowMultiselect || false
+      }
+    });
+
+    return {
+      content: [{
+        type: "text",
+        text: `Poll created successfully!\nMessage ID: ${message.id}\nQuestion: ${question}\nAnswers: ${answers.length}\nDuration: ${duration || 24} hours`
       }]
     };
   } catch (error) {

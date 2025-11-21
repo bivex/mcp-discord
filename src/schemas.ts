@@ -570,3 +570,85 @@ export const GetBanInfoSchema = z.object({
 export const ListActiveTimeoutsSchema = z.object({
   guildId: z.string()
 });
+
+// Poll schema
+export const CreatePollSchema = z.object({
+  channelId: z.string(),
+  question: z.string().min(1).max(300),
+  answers: z.array(z.string().min(1).max(55)).min(2).max(10),
+  duration: z.number().min(1).max(168).optional(), // 1-168 hours (7 days)
+  allowMultiselect: z.boolean().optional()
+});
+
+// Role extensions schemas
+export const SetRolePositionSchema = z.object({
+  guildId: z.string(),
+  roleId: z.string(),
+  position: z.number().min(0),
+  reason: z.string().optional()
+});
+
+export const GetRoleMembersSchema = z.object({
+  guildId: z.string(),
+  roleId: z.string(),
+  limit: z.number().min(1).max(1000).optional()
+});
+
+export const BulkAssignRoleSchema = z.object({
+  guildId: z.string(),
+  roleId: z.string(),
+  userIds: z.array(z.string()).min(1).max(100),
+  reason: z.string().optional()
+});
+
+// Voice moderation schemas
+export const MuteUserSchema = z.object({
+  guildId: z.string(),
+  userId: z.string(),
+  muted: z.boolean(),
+  reason: z.string().optional()
+});
+
+export const DeafenUserSchema = z.object({
+  guildId: z.string(),
+  userId: z.string(),
+  deafened: z.boolean(),
+  reason: z.string().optional()
+});
+
+export const GetVoiceChannelMembersSchema = z.object({
+  guildId: z.string(),
+  channelId: z.string()
+});
+
+export const CreateStageInstanceSchema = z.object({
+  guildId: z.string(),
+  channelId: z.string(),
+  topic: z.string().min(1).max(120),
+  sendStartNotification: z.boolean().optional(),
+  reason: z.string().optional()
+});
+
+export const EditStageInstanceSchema = z.object({
+  guildId: z.string(),
+  channelId: z.string(),
+  topic: z.string().min(1).max(120),
+  reason: z.string().optional()
+});
+
+// Server customization schemas
+export const SetServerIconSchema = z.object({
+  guildId: z.string(),
+  iconUrl: z.string(),
+  reason: z.string().optional()
+});
+
+export const SetServerBannerSchema = z.object({
+  guildId: z.string(),
+  bannerUrl: z.string(),
+  reason: z.string().optional()
+});
+
+export const GetServerIntegrationsSchema = z.object({
+  guildId: z.string()
+});

@@ -93,7 +93,19 @@ import {
   getEventUsersHandler,
   listBansHandler,
   getBanInfoHandler,
-  listActiveTimeoutsHandler
+  listActiveTimeoutsHandler,
+  createPollHandler,
+  setRolePositionHandler,
+  getRoleMembersHandler,
+  bulkAssignRoleHandler,
+  muteUserHandler,
+  deafenUserHandler,
+  getVoiceChannelMembersHandler,
+  createStageInstanceHandler,
+  editStageInstanceHandler,
+  setServerIconHandler,
+  setServerBannerHandler,
+  getServerIntegrationsHandler
 } from './tools/tools.js';
 import { MCPTransport } from './transport.js';
 import { info, error } from './logger.js';
@@ -498,6 +510,54 @@ export class DiscordMCPServer {
 
           case "discord_list_active_timeouts":
             toolResponse = await listActiveTimeoutsHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_create_poll":
+            toolResponse = await createPollHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_set_role_position":
+            toolResponse = await setRolePositionHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_get_role_members":
+            toolResponse = await getRoleMembersHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_bulk_assign_role":
+            toolResponse = await bulkAssignRoleHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_mute_user":
+            toolResponse = await muteUserHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_deafen_user":
+            toolResponse = await deafenUserHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_get_voice_channel_members":
+            toolResponse = await getVoiceChannelMembersHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_create_stage_instance":
+            toolResponse = await createStageInstanceHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_edit_stage_instance":
+            toolResponse = await editStageInstanceHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_set_server_icon":
+            toolResponse = await setServerIconHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_set_server_banner":
+            toolResponse = await setServerBannerHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_get_server_integrations":
+            toolResponse = await getServerIntegrationsHandler(args, this.toolContext);
             return toolResponse;
 
           default:

@@ -69,7 +69,8 @@ import {
   unpinMessageHandler,
   getPinnedMessagesHandler,
   bulkDeleteMessagesHandler,
-  crosspostMessageHandler
+  crosspostMessageHandler,
+  createPollHandler
 } from './messages.js';
 import {
   createThreadHandler,
@@ -98,6 +99,23 @@ import {
   getBanInfoHandler,
   listActiveTimeoutsHandler
 } from './moderation.js';
+import {
+  setRolePositionHandler,
+  getRoleMembersHandler,
+  bulkAssignRoleHandler
+} from './role-extensions.js';
+import {
+  muteUserHandler,
+  deafenUserHandler,
+  getVoiceChannelMembersHandler,
+  createStageInstanceHandler,
+  editStageInstanceHandler
+} from './voice.js';
+import {
+  setServerIconHandler,
+  setServerBannerHandler,
+  getServerIntegrationsHandler
+} from './server-custom.js';
 import {
   listRolesHandler,
   createRoleHandler,
@@ -203,7 +221,19 @@ export {
   getEventUsersHandler,
   listBansHandler,
   getBanInfoHandler,
-  listActiveTimeoutsHandler
+  listActiveTimeoutsHandler,
+  createPollHandler,
+  setRolePositionHandler,
+  getRoleMembersHandler,
+  bulkAssignRoleHandler,
+  muteUserHandler,
+  deafenUserHandler,
+  getVoiceChannelMembersHandler,
+  createStageInstanceHandler,
+  editStageInstanceHandler,
+  setServerIconHandler,
+  setServerBannerHandler,
+  getServerIntegrationsHandler
 };
 
 // Export common types
