@@ -11,6 +11,7 @@ import {
   createForumPostHandler,
   getForumPostHandler,
   replyToForumHandler,
+  listForumThreadsHandler,
   deleteForumPostHandler,
   createTextChannelHandler,
   deleteChannelHandler,
@@ -199,6 +200,7 @@ export class StreamableHttpTransport implements MCPTransport {
                     case 'discord_create_forum_post':
                     case 'discord_get_forum_post':
                     case 'discord_reply_to_forum':
+                    case 'discord_list_forum_threads':
                     case 'discord_delete_forum_post':
                     case 'discord_create_text_channel':
                     case 'discord_delete_channel':
@@ -292,6 +294,9 @@ export class StreamableHttpTransport implements MCPTransport {
                                 break;
                             case 'discord_delete_forum_post':
                                 result = await deleteForumPostHandler(params, this.toolContext!);
+                                break;
+                            case 'discord_list_forum_threads':
+                                result = await listForumThreadsHandler(params, this.toolContext!);
                                 break;
                             case 'discord_create_text_channel':
                                 result = await createTextChannelHandler(params, this.toolContext!);
@@ -449,7 +454,11 @@ export class StreamableHttpTransport implements MCPTransport {
                             case 'discord_delete_forum_post':
                                 result = await deleteForumPostHandler(toolArgs, this.toolContext!);
                                 break;
-                                
+
+                            case 'discord_list_forum_threads':
+                                result = await listForumThreadsHandler(toolArgs, this.toolContext!);
+                                break;
+
                             case 'discord_create_text_channel':
                                 result = await createTextChannelHandler(toolArgs, this.toolContext!);
                                 break;

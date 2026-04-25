@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ChannelType } from "discord.js";
 import { ToolContext, ToolResponse } from "./types.js";
+import { resolveSnowflakeOrDate } from "../utils/snowflake.js";
 import {
   CreateTextChannelSchema,
   DeleteChannelSchema,
@@ -209,7 +210,7 @@ export async function readMessagesHandler(
   args: unknown,
   context: ToolContext
 ): Promise<ToolResponse> {
-  const { channelId, limit } = ReadMessagesSchema.parse(args);
+  const { channelId, limit, before, after, around } = ReadMessagesSchema.parse(args);
   try {
     if (!context.client.isReady()) {
       return {
@@ -234,8 +235,12 @@ export async function readMessagesHandler(
       };
     }
 
-    // Fetch messages
-    const messages = await channel.messages.fetch({ limit });
+    const fetchOptions: { limit: number; before?: string; after?: string; around?: string } = { limit };
+    if (before) fetchOptions.before = resolveSnowflakeOrDate(before);
+    if (after) fetchOptions.after = resolveSnowflakeOrDate(after);
+    if (around) fetchOptions.around = resolveSnowflakeOrDate(around);
+
+    const messages = await channel.messages.fetch(fetchOptions);
 
     if (messages.size === 0) {
       return {

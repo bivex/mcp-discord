@@ -115,6 +115,24 @@ export const toolList = [
     }
   },
   {
+    name: "discord_list_forum_threads",
+    description: "Lists threads in a forum channel, including active and optionally archived threads",
+    inputSchema: {
+      type: "object",
+      properties: {
+        forumChannelId: { type: "string" },
+        includeArchived: { type: "boolean", default: true },
+        limit: {
+          type: "number",
+          minimum: 1,
+          maximum: 100,
+          default: 100
+        }
+      },
+      required: ["forumChannelId"]
+    }
+  },
+  {
     name: "discord_create_text_channel",
     description: "Creates a new text channel in a Discord server with an optional topic",
     inputSchema: {
@@ -141,7 +159,7 @@ export const toolList = [
   },
   {
     name: "discord_read_messages",
-    description: "Retrieves messages from a Discord text channel with a configurable limit",
+    description: "Retrieves messages from a Discord text channel with a configurable limit. Supports date-based filtering via before/after/around parameters (accepts snowflake IDs or ISO date strings).",
     inputSchema: {
       type: "object",
       properties: {
@@ -151,6 +169,18 @@ export const toolList = [
           minimum: 1,
           maximum: 100,
           default: 50
+        },
+        before: {
+          type: "string",
+          description: "Get messages before this message ID or ISO date string"
+        },
+        after: {
+          type: "string",
+          description: "Get messages after this message ID or ISO date string"
+        },
+        around: {
+          type: "string",
+          description: "Get messages around this message ID or ISO date string"
         }
       },
       required: ["channelId"]

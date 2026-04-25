@@ -48,6 +48,7 @@ import {
   createForumPostHandler,
   getForumPostHandler,
   replyToForumHandler,
+  listForumThreadsHandler,
   deleteForumPostHandler,
 
   // ==== Threads ====
@@ -242,6 +243,11 @@ export class DiscordMCPServer {
           case "discord_delete_forum_post":
             this.logClientState("before discord_delete_forum_post handler");
             toolResponse = await deleteForumPostHandler(args, this.toolContext);
+            return toolResponse;
+
+          case "discord_list_forum_threads":
+            this.logClientState("before discord_list_forum_threads handler");
+            toolResponse = await listForumThreadsHandler(args, this.toolContext);
             return toolResponse;
 
           case "discord_create_text_channel":

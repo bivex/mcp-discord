@@ -3,11 +3,12 @@ import { z } from "zod";
 import { ToolResponse, ToolContext, ToolHandler } from "./types.js";
 import { loginHandler } from './login.js';
 import { sendMessageHandler } from './send-message.js';
-import { 
-  getForumChannelsHandler, 
-  createForumPostHandler, 
-  getForumPostHandler, 
+import {
+  getForumChannelsHandler,
+  createForumPostHandler,
+  getForumPostHandler,
   replyToForumHandler,
+  listForumThreadsHandler,
   deleteForumPostHandler
 } from './forum.js';
 import {
@@ -152,6 +153,7 @@ export {
   createForumPostHandler,
   getForumPostHandler,
   replyToForumHandler,
+  listForumThreadsHandler,
   deleteForumPostHandler,
   createTextChannelHandler,
   deleteChannelHandler,

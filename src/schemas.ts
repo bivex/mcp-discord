@@ -64,7 +64,10 @@ export const DeleteChannelSchema = z.object({
 
 export const ReadMessagesSchema = z.object({
     channelId: z.string(),
-    limit: z.number().min(1).max(100).optional().default(50)
+    limit: z.number().min(1).max(100).optional().default(50),
+    before: z.string().optional(),
+    after: z.string().optional(),
+    around: z.string().optional()
 });
 
 export const GetServerInfoSchema = z.object({
@@ -88,6 +91,12 @@ export const RemoveReactionSchema = z.object({
     messageId: z.string(),
     emoji: z.string(),
     userId: z.string().optional()
+});
+
+export const ListForumThreadsSchema = z.object({
+    forumChannelId: z.string(),
+    includeArchived: z.boolean().optional().default(true),
+    limit: z.number().min(1).max(100).optional().default(100)
 });
 
 export const DeleteForumPostSchema = z.object({
